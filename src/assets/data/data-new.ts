@@ -1,6 +1,6 @@
 import type { District } from "../../app/district";
 
-import Id11_255899476_0300 from "./qr-codes-new/Id11_255899476_0300.png";
+import Id11_2102158123_2700 from "./qr-codes-new/Id11_2102158123_2700.png";
 import Id12_123_4434000217_0100 from "./qr-codes-new/Id12_123_4434000217_0100.png";
 import Id15_605376123_0300 from "./qr-codes-new/Id15_605376123_0300.png";
 import Id16_605376123_0300 from "./qr-codes-new/Id16_605376123_0300.png";
@@ -61,11 +61,11 @@ export const data: Array<District> = [
         name: "Jizerská magistrála",
         slug: "jizerskehorymagistrala",
         operator: "Jizerská o.p.s.",
-        bankAccountNumber: "255899476/0300",
-        variableSymbol: 3100,
+        bankAccountNumber: "2102158123/2700",
+        variableSymbol: null,
         transparentBankAccountUrl: null,
         url: "https://www.jizerskaops.cz/chci-prispet/moznosti-podpory/",
-        qrImage: Id11_255899476_0300,
+        qrImage: Id11_2102158123_2700,
         facebookPageUrl: "https://www.facebook.com/jizerskamagistrala",
         checkedAt: "23.12.2026",
       },
@@ -73,7 +73,7 @@ export const data: Array<District> = [
         id: 12,
         name: "Kořenov, Paseky nad Jizerou",
         slug: "korenov",
-        operator: "Jizersky pro vás o.p.s.",
+        operator: "Jizerky pro vás o.p.s.",
         bankAccountNumber: "123-4434000217/0100",
         variableSymbol: null,
         transparentBankAccountUrl: "https://www.kb.cz/cs/transparentni-ucty/123-4434000217",
@@ -186,7 +186,7 @@ export const data: Array<District> = [
         id: 22,
         name: "Vrchlabí",
         slug: "vrchlabi",
-        operator: "Areál Vejspachy",
+        operator: "Areál Vejsplachy",
         bankAccountNumber: "262563989/0300",
         variableSymbol: null,
         transparentBankAccountUrl: null,
@@ -429,7 +429,7 @@ export const data: Array<District> = [
         id: 41,
         name: "Říčky v Orlických horách",
         slug: "orlickehoryricky",
-        operator: "Obec Rokytnice v Orlických horách",
+        operator: "Město Rokytnice v Orlických horách",
         variableSymbol: 672003429,
         bankAccountNumber: "276681775/0300",
         transparentBankAccountUrl: null,
@@ -458,7 +458,7 @@ export const data: Array<District> = [
       },
       {
         id: 122,
-        name: "Mariánské lázně",
+        name: "Mariánské Lázně",
         slug: "marianskelazne",
         operator: "Ski Nordic Mariánské Lázně",
         bankAccountNumber: "107-1388920237/0100",

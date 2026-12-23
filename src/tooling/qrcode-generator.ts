@@ -6,16 +6,11 @@ require.extensions[".png"] = function () {};
 import { data } from "../assets/data/data-new";
 
 export const generateAll = () => {
-  // 11 Jizerka ignore
-  const ignoringIdsForQR = [11];
-
   const trailparks = data.flatMap((district) => {
     return district.trailparks;
   });
 
-  const filtered = trailparks
-    .filter((t) => t.bankAccountNumber)
-    .filter((t) => !ignoringIdsForQR.includes(t.id));
+  const filtered = trailparks.filter((t) => t.bankAccountNumber);
 
   filtered.forEach((trailpark) => {
     const [bankAccountNumber, bankCode] = trailpark.bankAccountNumber!.split("/");
