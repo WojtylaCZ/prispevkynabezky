@@ -6,6 +6,8 @@ import Id15_605376123_0300 from "./qr-codes-new/Id15_605376123_0300.png";
 import Id16_605376123_0300 from "./qr-codes-new/Id16_605376123_0300.png";
 import Id14_123_3394480257_0100 from "./qr-codes-new/Id14_123_3394480257_0100.png";
 import Id23_181931903_0600 from "./qr-codes-new/Id23_181931903_0600.png";
+import Id27_6923356379_0800 from "./qr-codes-new/Id27_6923356379_0800.png";
+import Id28_19_1928601_0100 from "./qr-codes-new/Id28_19_1928601_0100.png";
 import Id25_20036_1263085389_0800 from "./qr-codes-new/Id25_20036_1263085389_0800.png";
 import Id24_1261416359_0800 from "./qr-codes-new/Id24_1261416359_0800.png";
 import Id21_6138641369_0800 from "./qr-codes-new/Id21_6138641369_0800.png";
@@ -45,6 +47,8 @@ import Id82_287591038_0300 from "./qr-codes-new/Id82_287591038_0300.png";
 import Id81_317339651_0300 from "./qr-codes-new/Id81_317339651_0300.png";
 
 import Id54_19_722281_0100 from "./qr-codes-new/Id54_19_722281_0100.png";
+import Id55_297927260_0300 from "./qr-codes-new/Id55_297927260_0300.png";
+import Id56_332854360_0300 from "./qr-codes-new/Id56_332854360_0300.png";
 
 import Id111_245192928_0300 from "./qr-codes-new/Id111_245192928_0300.png";
 // import Id112_227229248_0300 from "./qr-codes-new/Id112_227229248_0300.png";
@@ -202,6 +206,32 @@ export const data: Array<District> = [
         url: "https://www.benecko.info/zima/bezecke-lyzovani",
         qrImage: Id23_181931903_0600,
         facebookPageUrl: "https://www.facebook.com/BeneckoKrkonose/",
+        checkedAt: "23.12.2026",
+      },
+      {
+        id: 27,
+        name: "Horní Mísečky",
+        slug: "hornimisecky",
+        operator: "Český krkonošský spolek SKI Jilemnice",
+        bankAccountNumber: "6923356379/0800",
+        variableSymbol: null,
+        transparentBankAccountUrl: "https://www.csas.cz/cs/transparentni-ucty#/000000-6923356379",
+        url: "https://www.bezkymisecky.cz/",
+        qrImage: Id27_6923356379_0800,
+        facebookPageUrl: "https://www.facebook.com/hornimiseckyareal",
+        checkedAt: "23.12.2026",
+      },
+      {
+        id: 28,
+        name: "Špindlerův Mlýn - Buď fit",
+        slug: "spindleruvmlyn",
+        operator: "Město Špindlerův Mlýn",
+        bankAccountNumber: "19-1928601/0100",
+        variableSymbol: 34192321,
+        transparentBankAccountUrl: null,
+        url: "https://www.spindleruvmlyn.org/volny-cas-a-turistika/bud-fit/",
+        qrImage: Id28_19_1928601_0100,
+        facebookPageUrl: "https://www.facebook.com/MestoSpindleruvMlyn",
         checkedAt: "23.12.2026",
       },
     ],
@@ -495,6 +525,32 @@ export const data: Array<District> = [
         qrImage: Id54_19_722281_0100,
         facebookPageUrl: "https://www.facebook.com/skisumavavimperk",
         checkedAt: "1.5.2025",
+      },
+      {
+        id: 55,
+        name: "Železná Ruda",
+        slug: "zeleznaruda",
+        operator: "Město Železná Ruda",
+        bankAccountNumber: "297927260/0300",
+        variableSymbol: null,
+        transparentBankAccountUrl: "https://www.csob.cz/portal/firmy/bezne-ucty/transparentni-ucty/ucet?account=297927260",
+        url: "https://www.zelezna-ruda.cz/muruda/",
+        qrImage: Id55_297927260_0300,
+        facebookPageUrl: null,
+        checkedAt: "23.12.2026",
+      },
+      {
+        id: 56,
+        name: "Kvilda",
+        slug: "kvilda",
+        operator: "Obec Kvilda",
+        bankAccountNumber: "332854360/0300",
+        variableSymbol: null,
+        transparentBankAccountUrl: null,
+        url: "https://www.obeckvilda.cz/kvilda/fr.asp?tab=oukvilda&id=1064&burl=&pt=UV&grafika=0",
+        qrImage: Id56_332854360_0300,
+        facebookPageUrl: null,
+        checkedAt: "23.12.2026",
       },
     ],
   },
