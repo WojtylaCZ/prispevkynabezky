@@ -1,52 +1,61 @@
 {
+  "meta": {
+    "title": "Donations for cross-country ski trails in Czechia made easy",
+    "description": "Cross-country ski trails do not groom themselves. Support their maintenance easily, in one place, with links to official collections and websites.",
+    "trailparkTitle": "{{name}}: donate for cross-country ski trails | PříspěvkyNaBěžky.cz",
+    "trailparkDescription": "Support cross-country ski trail grooming in {{name}}. Bank account {{account}} and a QR code for payment. Operator: {{operator}}",
+    "trailparkNoAccount": "Cross-country ski trails in {{name}}: who grooms them and where to find donation information. Operator: {{operator}}"
+  },
   "menu": {
-    "districts": "Districs and trails",
-    "donate": "How to donate?",
+    "districts": "Areas and trails",
+    "donate": "How to donate",
     "about": "About"
   },
   "titles": {
-    "mainH1": "Donations for X-country trails made easy",
-    "donateH2": "How to donate?",
-    "donateH2toPNB": "Support this web",
-    "aboutH2": "About the web",
-
-    "error": "There is no maintained track over here.",
+    "mainH1": "Donations for cross-country ski trails made easy",
+    "donateH2": "How to donate",
+    "donateH2toPNB": "Support this website",
+    "aboutH2": "About this website",
+    "error": "There is no groomed trail here.",
     "jumpHome": "Go to homepage"
   },
   "text": {
-    "introLinePNB": "List of non profit and volunteer groups with their payment details to support them for their maintanance work on grooming cross-country trails around Czechia.",
-    "introLineKosile": "This is a non profit website. Support further updates and the author by purchasing a premium, czech handmade shirt on <1>košile Od Uhlíře</1>, which myself as author, I'm making.",
-    "introLineKZS": "What is a current state of tracks and snow? Find out at partner web <1>www.kamzasnehem.cz</1>.",
-    "introLineMapycz": "There is also a link how to donate at cross country trail starting points on <1>Mapy.cz</1>.",
-
+    "introLinePNB": "A list of clubs and areas across Czechia with their payment details, so you can support the grooming and maintenance of their cross-country ski trails.",
+    "introLineKosile": "This is a non-profit website. You can support its running and further development by buying a premium Czech handmade shirt from <1>Košile od Uhlíře</1>, which I, the author, make.",
+    "introLineKZS": "For current snow and trail conditions, visit our partner website <1>www.kamzasnehem.cz</1>.",
+    "introLineMapycz": "You can also find out how to donate at trail starting points on <1>Mapy.cz</1>.",
     "about": {
-      "1": "You can go for cross-country ski trip almost for free, it costs nothing to enjoy the trail.",
-      "2": "Tracks are groomed and maintained by various clubs and non-profits with help of donations from civic collections and state contributions.",
-      "3": "I made this nonprofit web to make contributions and donations easy and simple.",
-      "4": "There are only trails listed I found a bank account number or a Facebook webpage for.",
-      "5": "This web was featured in:"
+      "1": "Putting on your skis and heading out on the trail costs almost nothing. Maintaining the trails does.",
+      "2": "The trails are groomed by various clubs and associations, funded by public donations and state contributions.",
+      "3": "I created this non-profit website to make supporting cross-country ski trails simple, quick and modern.",
+      "4": "It lists only the areas for which I found a bank account number or an active Facebook page.",
+      "5": "Featured in:"
     },
-
     "donate": {
-      "1": "Donation is a classic bank transfer in Czechia. The target account is already the direct recepient - x-country trail maintainer, a volunteer or a non-profit. This web does not have anything from the amount being sent if you ask.",
-      "2": "If you are using a mobile banking app, you can scan the QR code to get the payment details and bank transfer prefilled.",
-      "3": "At each trail location there is also the recepient's bank account number listed if you don't want to use QR code or you want to check correctness of the data.",
-      "4": "If the track maintainer has a public bank account, there is also link listed. So you can valide your money has been received, for example."
+      "1": "Your donation is sent as a regular bank transfer. The account belongs directly to the trail groomer, volunteer or club. This website only displays the payment details and takes no cut of your donation.",
+      "2": "If you have a Czech mobile banking app, scan the QR code and the payment details will be filled in automatically.",
+      "3": "Each area also lists the bank account number, in case you don't use a mobile app or want to check the details in the QR code.",
+      "4": "If the club has a public (transparent) bank account, its card also includes a link to it, so you can check that your money has arrived."
     },
-
-    "madeBy": "This non-profit web was created by <1>Vojtěch Uhlíř</1>, a sportman, a x-country skier and a software engineer.",
-    "alsoMade": "Do you know improvisation, improv shows and standups? Check out <1>www.improbox.cz</1>! <br/> Web that is hub of Czech improv scene which I also made.",
-
-    "footerLine2": "Is there something wrong or missing?",
-    "footerLine3": "Write me and get in touch! ✍️"
+    "madeBy": "This non-profit website was created by <1>Vojtěch Uhlíř</1>, a sportsman, cross-country skiing enthusiast and software engineer.",
+    "alsoMade": "Do you like improv shows and improvised stand-up? Check out <1>www.improbox.cz</1>! I also made this website, the hub of the Czech improv scene.",
+    "footerLine2": "Is something wrong or missing?",
+    "footerLine3": "Write to me and let me know! ✍️"
+  },
+  "alt": {
+    "qrCode": "Donation QR code: {{name}}",
+    "facebook": "Facebook: {{name}}",
+    "mapycz": "Donation link for a cross-country ski area on Mapy.cz",
+    "example": "Example of an area card with a QR code and bank account number"
   },
   "trailpark": {
-    "showDetailsH6": "Show detail",
-    "hideDetailsH6": "Hide detail",
-    "qrCodeH5": "QR code bank transfer:",
+    "showDetailsH6": "Show details",
+    "hideDetailsH6": "Hide details",
+    "qrCodeH5": "QR code for payment:",
     "accountNumberH5": "Bank account number:",
     "publicAccountH6": "Public account",
+    "variableSymbolH5": "Variable symbol:",
     "operatorH5": "Operator:",
-    "lastUpdatedAt": "Last updated at "
+    "lastUpdatedAt": "Last updated "
   }
 }
