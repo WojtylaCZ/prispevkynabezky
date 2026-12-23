@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { MouseEvent, useCallback, useEffect, useState } from "react";
 import { Col, Collapse, Container, Image, Row, Stack } from "react-bootstrap";
 import { useParams } from "react-router-dom";
 
@@ -7,6 +7,8 @@ import { ChevronUpIcon } from "../assets/icons/chevronUp";
 import FacebookIcon from "../assets/icons/facebook.svg";
 import { useTranslation } from "react-i18next";
 import { AnalyticsEvents, sendAnalyticsEvent } from "./analytics";
+import { getPagePath } from "./page-meta";
+import { useLocale } from "./use-locale";
 
 export type Trailpark = {
   id: number;
@@ -31,8 +33,11 @@ export const TrailparkCard = ({
 }) => {
   const { t } = useTranslation();
 
+  const locale = useLocale();
   const { trailparkSlug } = useParams();
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(
+    trailparkSlug ? trailparkSlug === trailpark.slug : isFirst
+  );
   const ref = React.useRef<HTMLInputElement>(null);
 
   const scrollToTarget = () => {
@@ -64,6 +69,17 @@ export const TrailparkCard = ({
     setIsExpanded(!isExpanded);
   }, [trailpark.id, isExpanded]);
 
+  // Real link for search engines and opening in a new tab, a plain click only toggles the card.
+  const handleLinkClick = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) {
+      event.stopPropagation();
+    } else {
+      event.preventDefault();
+    }
+  };
+
+  const detailId = `detail-${trailpark.slug}`;
+
   return (
     <div
       style={{
@@ -75,21 +91,10 @@ export const TrailparkCard = ({
         borderRadius: "6px",
         boxShadow: "0 0 20px 0 rgba(29, 17, 86, 0.12)",
       }}
-      aria-controls="example-collapse-text"
+      aria-controls={detailId}
       aria-expanded={isExpanded}
       ref={ref}
     >
-      <style type="text/css">
-        {`
-          .trailparkHeader:hover {
-            background-color: #F8F8F8;
-          }
-          
-          .trailparkHeader:hover .detailDropdown {
-            text-decoration: underline
-        }
-          `}
-      </style>
       <div className="trailparkHeader">
         <div
           style={{
@@ -103,13 +108,15 @@ export const TrailparkCard = ({
           onClick={handleClick}
         >
           <span>
-            <h3
-              style={{
-                marginBottom: "0px",
-              }}
-            >
-              {trailpark.name}
-            </h3>
+            <h2 className="h3" style={{ marginBottom: "0px" }}>
+              <a
+                href={getPagePath(locale, `oblast/${trailpark.slug}`)}
+                onClick={handleLinkClick}
+                style={{ color: "inherit", textDecoration: "none" }}
+              >
+                {trailpark.name}
+              </a>
+            </h2>
           </span>
 
           <div
@@ -139,7 +146,7 @@ export const TrailparkCard = ({
         </div>
       </div>
       <Collapse in={isExpanded}>
-        <div id="example-collapse-text">
+        <div id={detailId}>
           <hr style={{ marginTop: "0px" }} />
 
           <Container>
@@ -148,7 +155,18 @@ export const TrailparkCard = ({
                 <h5 style={{ fontWeight: "bold", minWidth: "210px" }}>{t("trailpark.qrCodeH5")}</h5>
 
                 <div style={{ margin: "auto", maxWidth: "250px" }}>
-                  {trailpark.qrImage ? <Image src={trailpark.qrImage} thumbnail /> : "❌"}
+                  {trailpark.qrImage ? (
+                    <Image
+                      loading="lazy"
+                      width={600}
+                      height={600}
+                      src={trailpark.qrImage}
+                      alt={t("alt.qrCode", { name: trailpark.name })}
+                      thumbnail
+                    />
+                  ) : (
+                    "❌"
+                  )}
                 </div>
               </Col>
               <Col sm style={{ marginBottom: "0.5em" }}>
@@ -176,6 +194,15 @@ export const TrailparkCard = ({
                       >
                         {t("trailpark.publicAccountH6")}
                       </a>
+                    </h6>
+                  </div>
+                )}
+
+                {trailpark.variableSymbol && (
+                  <div style={{ marginTop: "12px" }}>
+                    <h5 style={{ fontWeight: "bold" }}>{t("trailpark.variableSymbolH5")}</h5>
+                    <h6 style={{ fontSize: "large", color: "#000000", fontWeight: "bold" }}>
+                      {trailpark.variableSymbol}
                     </h6>
                   </div>
                 )}
@@ -218,8 +245,8 @@ export const TrailparkCard = ({
                         rel="noopener noreferrer"
                         style={{ textDecoration: "none" }}
                       >
-                        <h5 style={{ fontWeight: "bold" }}>Facebook: </h5>
-                        <Image src={FacebookIcon} />
+                        <h5 style={{ fontWeight: "bold" }}>Facebook:</h5>
+                        <Image src={FacebookIcon} alt={t("alt.facebook", { name: trailpark.name })} />
                       </a>
                     )}
                     <div>{/* padding */}</div>
@@ -239,7 +266,8 @@ export const TrailparkCard = ({
                         color: "grey",
                       }}
                     >
-                      {t("trailpark.lastUpdatedAt")} {trailpark.checkedAt}
+                      {/* single text node, otherwise hydration of pre-rendered HTML fails */}
+                      {t("trailpark.lastUpdatedAt") + trailpark.checkedAt}
                     </span>
                   </div>
                 </div>

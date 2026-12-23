@@ -20,12 +20,12 @@
   },
   "scripts": {
     "start": "env BROWSER='brave' react-scripts start",
-    "build": "react-scripts build",
+    "build": "env IMAGE_INLINE_SIZE_LIMIT=0 react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "yarn build",
     "deploy": "gh-pages -d build",
-    "postbuild": "react-snap",
+    "postbuild": "ts-node src/tooling/prerender.ts",
     "qr:generate": "ts-node src/tooling/qrcode-generator.ts",
     "qr:validate": "ts-node src/tooling/qrcode-validator.ts"
   },
@@ -33,7 +33,8 @@
     "include": [
       "/en",
       "/cs"
-    ]
+    ],
+    "skipThirdPartyRequests": true
   },
   "eslintConfig": {
     "extends": [

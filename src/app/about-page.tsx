@@ -7,10 +7,13 @@ import Skier from "../assets/img/skier2.png";
 import LogoCCcz from "../assets/img/logo-cccz.png";
 import LogoKZScz from "../assets/img/logo-kzscz.png";
 import { PageHeaderImage } from "./page-header-image";
+import { usePageMeta } from "./page-meta";
 import { LineSeparator } from "./line-separator";
 
 export const AboutPage = () => {
   const { t } = useTranslation();
+
+  usePageMeta("o-webu", `${t("titles.aboutH2")} | PříspěvkyNaBěžky.cz`);
 
   return (
     <>
@@ -79,6 +82,7 @@ export const AboutPage = () => {
           >
             <Image
               src={LogoKZScz}
+              alt="KamZaSněhem.cz"
               style={{
                 maxWidth: "300px",
                 width: "100%",
@@ -94,6 +98,7 @@ export const AboutPage = () => {
           >
             <Image
               src={LogoCCcz}
+              alt="CzechCrunch"
               style={{
                 maxWidth: "300px",
                 width: "100%",
@@ -116,6 +121,7 @@ export const AboutPage = () => {
         </div>
         <Image
           src={Skier}
+          alt=""
           style={{
             maxWidth: "300px",
             width: "100%",

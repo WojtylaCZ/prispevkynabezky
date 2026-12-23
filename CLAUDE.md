@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 yarn start        # Dev server (opens in Brave browser)
-yarn build        # Production build (also runs react-snap post-build)
+yarn build        # Production build (post-build pre-renders pages, see Deployment)
 yarn test         # Run tests
 yarn deploy       # Build + deploy to GitHub Pages (prispevkynabezky.cz)
 
@@ -30,7 +30,7 @@ This is a Create React App (TypeScript) site for [PrispevkyNaBezky.cz](https://p
 
 **QR codes:** Generated using the SPAYD payment standard (`src/tooling/spayd-generator.ts`). Running `yarn qr:generate` regenerates all QR PNGs from the data in `data-new.ts` and prints import statements to copy into the data file. Each QR encodes: IBAN (derived from CZ bank account + code), amount 100 CZK, and optional variable symbol.
 
-**Deployment:** `yarn deploy` uses `gh-pages`. Before deploy, `react-snap` pre-renders `/en` and `/cs` routes to static HTML for SEO.
+**Deployment:** `yarn deploy` uses `gh-pages`. After every `yarn build`, `src/tooling/prerender.ts` runs `react-snap` and pre-renders all pages incl. `/oblast/<slug>/` and `/en/oblast/<slug>/` (slugs come from `data-new.ts`), writes `sitemap.xml` and replaces `404.html` with the empty app shell. Page title, description, canonical and hreflang are set by `usePageMeta` (`src/app/page-meta.ts`). The first client render must match the pre-rendered HTML, otherwise React re-renders the whole page.
 
 ## Adding a new trailpark
 

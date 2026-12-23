@@ -11,3 +11,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background: #f9fcff;
 }
+
+.trailparkHeader:hover {
+  background-color: #f8f8f8;
+}
+
+.trailparkHeader:hover .detailDropdown {
+  text-decoration: underline;
+}

@@ -84,6 +84,7 @@ export const ErrorPage = () => {
 
         <Image
           src={Skier}
+          alt=""
           style={{
             maxWidth: "60%",
             width: "100%",

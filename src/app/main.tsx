@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Image, Stack } from "react-bootstrap";
 import { DistrictSection } from "./district";
 import Skier from "../assets/img/skier2.png";
-import Mapycz from "../assets/img/example-mapycz.png";
+import Mapycz from "../assets/img/example-mapycz.webp";
 
 import { data } from "../assets/data/data-new";
 import { useNavigate, useParams } from "react-router-dom";
@@ -14,12 +14,28 @@ import { FooterBar } from "./footer-bar";
 import { PageContent } from "./page-content";
 import { PageHeaderImage } from "./page-header-image";
 import { LineSeparator } from "./line-separator";
+import { usePageMeta } from "./page-meta";
 
 export const Main = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
   const { trailparkSlug, locale } = useParams();
+
+  const trailpark = data
+    .flatMap((district) => district.trailparks)
+    .find((t) => t.slug === trailparkSlug);
+
+  usePageMeta(
+    trailpark ? `oblast/${trailpark.slug}` : "",
+    trailpark ? t("meta.trailparkTitle", { name: trailpark.name }) : t("meta.title"),
+    trailpark &&
+      t(trailpark.bankAccountNumber ? "meta.trailparkDescription" : "meta.trailparkNoAccount", {
+        name: trailpark.name,
+        operator: trailpark.operator,
+        account: trailpark.bankAccountNumber,
+      })
+  );
 
   useEffect(() => {
     if (locale && !supportedLocales.includes(locale)) {
@@ -106,15 +122,21 @@ export const Main = () => {
         </span>
         <a href={"https://mapy.cz/s/bukabaruru"} target="_blank" rel="noopener noreferrer">
           <Image
+            loading="lazy"
+            width={1200}
+            height={1225}
             src={Mapycz}
+            alt={t("alt.mapycz")}
             style={{
               maxWidth: "600px",
               width: "100%",
+              height: "auto",
             }}
           />
         </a>
         <Image
           src={Skier}
+          alt=""
           style={{
             maxWidth: "300px",
             width: "100%",
