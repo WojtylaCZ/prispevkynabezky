@@ -7,6 +7,7 @@ import { ChevronUpIcon } from "../assets/icons/chevronUp";
 import FacebookIcon from "../assets/icons/facebook.svg";
 import { useTranslation } from "react-i18next";
 import { AnalyticsEvents, sendAnalyticsEvent } from "./analytics";
+import { CopyLink } from "./copy-link";
 import { getPagePath } from "./page-meta";
 import { useLocale } from "./use-locale";
 
@@ -169,55 +170,51 @@ export const TrailparkCard = ({
                   )}
                 </div>
               </Col>
-              <Col sm style={{ marginBottom: "0.5em" }}>
-                <div>
-                  <h5 style={{ fontWeight: "bold" }}>{t("trailpark.accountNumberH5")}</h5>
-                  <h6
-                    style={{
-                      fontSize: "large",
-                      color: "#000000",
-                      fontWeight: "bold",
-                    }}
-                  >
-                    {trailpark.bankAccountNumber || "❌"}
-                  </h6>
-                </div>
-
-                {trailpark.transparentBankAccountUrl && (
-                  <div style={{ marginTop: "12px" }}>
-                    <h6>
-                      <a
-                        href={trailpark.transparentBankAccountUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ color: "#000000" }}
+              {/* Twice as wide as the QR code column. */}
+              <Col sm style={{ flexGrow: 2, marginBottom: "0.5em" }}>
+                <div className="trailparkInfo">
+                  <div className="trailparkAccount">
+                    <div>
+                      <h5 style={{ fontWeight: "bold" }}>{t("trailpark.accountNumberH5")}</h5>
+                      <h6
+                        style={{
+                          fontSize: "large",
+                          color: "#000000",
+                          fontWeight: "bold",
+                        }}
                       >
-                        {t("trailpark.publicAccountH6")}
-                      </a>
-                    </h6>
-                  </div>
-                )}
+                        {trailpark.bankAccountNumber || "❌"}
+                      </h6>
+                    </div>
 
-                {trailpark.variableSymbol && (
-                  <div style={{ marginTop: "12px" }}>
-                    <h5 style={{ fontWeight: "bold" }}>{t("trailpark.variableSymbolH5")}</h5>
-                    <h6 style={{ fontSize: "large", color: "#000000", fontWeight: "bold" }}>
-                      {trailpark.variableSymbol}
-                    </h6>
-                  </div>
-                )}
-              </Col>
+                    {trailpark.transparentBankAccountUrl && (
+                      <div style={{ marginTop: "12px" }}>
+                        <h6>
+                          <a
+                            href={trailpark.transparentBankAccountUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ color: "#000000" }}
+                          >
+                            {t("trailpark.publicAccountH6")}
+                          </a>
+                        </h6>
+                      </div>
+                    )}
 
-              <Col sm style={{ marginBottom: "0.5em" }}>
-                <div
-                  style={{
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Stack gap={3}>
+                    {trailpark.variableSymbol && (
+                      <div style={{ marginTop: "12px" }}>
+                        <h5 style={{ fontWeight: "bold" }}>{t("trailpark.variableSymbolH5")}</h5>
+                        <h6 style={{ fontSize: "large", color: "#000000", fontWeight: "bold" }}>
+                          {trailpark.variableSymbol}
+                        </h6>
+                      </div>
+                    )}
+                  </div>
+
+                  <CopyLink id={trailpark.id} slug={trailpark.slug} />
+
+                  <Stack gap={3} className="trailparkOperator">
                     <div>
                       <h5 style={{ fontWeight: "bold" }}>{t("trailpark.operatorH5")}</h5>
                       <h6 style={{ color: "#000000" }}>{trailpark.operator}</h6>
@@ -234,42 +231,40 @@ export const TrailparkCard = ({
                             style={{ color: "#000000" }}
                           >
                             {trailpark.name}
+                            <span className="linkIcon" aria-hidden="true">
+                              🌐
+                            </span>
                           </a>
                         </h6>
                       </div>
                     )}
-                    {trailpark.facebookPageUrl && (
-                      <a
-                        href={trailpark.facebookPageUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ textDecoration: "none" }}
-                      >
-                        <h5 style={{ fontWeight: "bold" }}>Facebook:</h5>
-                        <Image src={FacebookIcon} alt={t("alt.facebook", { name: trailpark.name })} />
-                      </a>
-                    )}
-                    <div>{/* padding */}</div>
                   </Stack>
-                  <div
-                    style={{
-                      marginTop: "auto",
-                      display: "flex",
-                      alignItems: "flex-start",
-                      flexDirection: "row-reverse",
-                      alignSelf: "flex-end",
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: "x-small",
-                        color: "grey",
-                      }}
-                    >
-                      {/* single text node, otherwise hydration of pre-rendered HTML fails */}
-                      {t("trailpark.lastUpdatedAt") + trailpark.checkedAt}
-                    </span>
-                  </div>
+
+                  {trailpark.facebookPageUrl && (
+                    <div className="trailparkFacebook">
+                      <h5 style={{ fontWeight: "bold" }}>Facebook:</h5>
+                      <h6>
+                        <a
+                          href={trailpark.facebookPageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "#000000" }}
+                        >
+                          {t("trailpark.open")}
+                          <Image
+                            src={FacebookIcon}
+                            alt={t("alt.facebook", { name: trailpark.name })}
+                            className="linkIcon"
+                          />
+                        </a>
+                      </h6>
+                    </div>
+                  )}
+
+                  <span className="trailparkUpdated">
+                    {/* single text node, otherwise hydration of pre-rendered HTML fails */}
+                    {t("trailpark.lastUpdatedAt") + trailpark.checkedAt}
+                  </span>
                 </div>
               </Col>
             </Row>

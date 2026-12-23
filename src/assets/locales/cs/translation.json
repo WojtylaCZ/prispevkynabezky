@@ -61,6 +61,10 @@
     "accountNumberH5": "Číslo účtu:",
     "publicAccountH6": "Transparentní účet",
     "variableSymbolH5": "Variabilní symbol:",
+    "copyLinkH5": "Zkopírovat odkaz:",
+    "copyLink": "Kopírovat",
+    "linkCopied": "Zkopírováno",
+    "open": "Otevřít",
     "operatorH5": "Provozovatel:",
     "lastUpdatedAt": "Naposledy aktualizováno "
   }

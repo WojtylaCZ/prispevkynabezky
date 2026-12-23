@@ -7,6 +7,7 @@ export const initAnalytics = () => {
 export const enum AnalyticsEvents {
   TrailparkCardExpanded = "TrailparkCardExpanded",
   TrailparkCardCollapsed = "TrailparkCardCollapsed",
+  TrailparkCopyLinkClicked = "TrailparkCopyLinkClicked",
 
   MenuBrandClicked = "MenuBrandClicked",
   MenuTrailparksClicked = "MenuTrailparksClicked",

@@ -19,3 +19,90 @@ body {
 .trailparkHeader:hover .detailDropdown {
   text-decoration: underline;
 }
+
+/* Shared rows keep the copy link and Facebook headings on the same level. */
+.trailparkInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "account operator"
+    "copy facebook"
+    "updated updated";
+  gap: 16px 24px;
+  height: 100%;
+}
+
+.trailparkAccount {
+  grid-area: account;
+}
+
+.trailparkOperator {
+  grid-area: operator;
+}
+
+.trailparkFacebook {
+  grid-area: facebook;
+}
+
+.trailparkUpdated {
+  grid-area: updated;
+  align-self: end;
+  justify-self: end;
+  font-size: x-small;
+  color: grey;
+}
+
+.copyLink {
+  grid-area: copy;
+}
+
+.copyLinkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 105px;
+  min-height: 29px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+
+.copyLinkButton:hover {
+  background-color: #f8f8f8;
+}
+
+.copyLinkUrl {
+  margin-top: 8px;
+  font-size: small;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* Same breakpoint as <Col sm>, below it everything is stacked in the DOM order. */
+@media (max-width: 575.98px) {
+  .trailparkInfo {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trailparkUpdated {
+    align-self: flex-end;
+  }
+
+  .copyLinkButton {
+    width: 100%;
+  }
+}
+
+/* inline-block keeps the underline of the link off the icon */
+.linkIcon {
+  display: inline-block;
+  width: 18px;
+  margin-left: 6px;
+  vertical-align: text-bottom;
+}

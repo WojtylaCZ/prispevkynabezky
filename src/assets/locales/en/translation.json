@@ -55,6 +55,10 @@
     "accountNumberH5": "Bank account number:",
     "publicAccountH6": "Public account",
     "variableSymbolH5": "Variable symbol:",
+    "copyLinkH5": "Copy link:",
+    "copyLink": "Copy",
+    "linkCopied": "Copied",
+    "open": "Open",
     "operatorH5": "Operator:",
     "lastUpdatedAt": "Last updated "
   }

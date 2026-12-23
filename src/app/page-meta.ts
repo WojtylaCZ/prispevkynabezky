@@ -12,6 +12,8 @@ export const getPagePath = (locale: string, path: string) =>
     .filter((segment, index) => index === 0 || segment)
     .join("/") + "/";
 
+export const getPageUrl = (locale: string, path: string) => siteUrl + getPagePath(locale, path);
+
 const setAttribute = (selector: string, attribute: string, value: string) =>
   document.querySelector(selector)?.setAttribute(attribute, value);
 
@@ -33,7 +35,7 @@ export const usePageMeta = (path: string, title: string, description?: string) =
   const metaDescription = description || t("meta.description");
 
   useEffect(() => {
-    const url = siteUrl + getPagePath(locale, path);
+    const url = getPageUrl(locale, path);
 
     document.documentElement.lang = locale;
     document.title = title;
@@ -43,7 +45,7 @@ export const usePageMeta = (path: string, title: string, description?: string) =
     setAttribute('meta[property="og:description"]', "content", metaDescription);
     setAttribute('meta[property="og:url"]', "content", url);
 
-    supportedLocales.forEach((l) => setAlternateLink(l, siteUrl + getPagePath(l, path)));
-    setAlternateLink("x-default", siteUrl + getPagePath(fallbackLocale, path));
+    supportedLocales.forEach((l) => setAlternateLink(l, getPageUrl(l, path)));
+    setAlternateLink("x-default", getPageUrl(fallbackLocale, path));
   }, [locale, path, title, metaDescription]);
 };
