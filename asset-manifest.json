@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.de3a42a6.css",
-    "main.js": "/static/js/main.8e68a64d.js",
+    "main.css": "/static/css/main.2cb45595.css",
+    "main.js": "/static/js/main.cf501ddc.js",
     "static/js/496.125a84ae.chunk.js": "/static/js/496.125a84ae.chunk.js",
     "static/media/example-mapycz.webp": "/static/media/example-mapycz.d45611aa772eb0e2f155.webp",
     "static/media/example.png": "/static/media/example.cbc080c82400a7b85792.png",
@@ -55,12 +55,12 @@
     "static/media/facebook.svg": "/static/media/facebook.ca0ea9eec9d586d7487660920e95810f.svg",
     "static/media/chevron-down.svg": "/static/media/chevron-down.bdc5512bebaafee5cfb979d7683ecb5e.svg",
     "static/media/chevron-up.svg": "/static/media/chevron-up.0fab3e8c7e4f106fee079a2fdd13ffa2.svg",
-    "main.de3a42a6.css.map": "/static/css/main.de3a42a6.css.map",
-    "main.8e68a64d.js.map": "/static/js/main.8e68a64d.js.map",
+    "main.2cb45595.css.map": "/static/css/main.2cb45595.css.map",
+    "main.cf501ddc.js.map": "/static/js/main.cf501ddc.js.map",
     "496.125a84ae.chunk.js.map": "/static/js/496.125a84ae.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.de3a42a6.css",
-    "static/js/main.8e68a64d.js"
+    "static/css/main.2cb45595.css",
+    "static/js/main.cf501ddc.js"
   ]
 }
