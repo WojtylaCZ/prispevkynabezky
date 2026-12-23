@@ -33,7 +33,7 @@ export const HeaderBar = () => {
     <Navbar
       sticky="top"
       variant="dark"
-      expand="sm"
+      expand="md"
       collapseOnSelect
       style={{ backgroundColor: "#0a3383" }}
     >
