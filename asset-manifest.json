@@ -1,13 +1,15 @@
 {
   "files": {
-    "main.css": "/static/css/main.2cb45595.css",
-    "main.js": "/static/js/main.cf501ddc.js",
+    "main.css": "/static/css/main.c93d9657.css",
+    "main.js": "/static/js/main.491f5415.js",
     "static/js/496.125a84ae.chunk.js": "/static/js/496.125a84ae.chunk.js",
     "static/media/example-mapycz.webp": "/static/media/example-mapycz.d45611aa772eb0e2f155.webp",
-    "static/media/example.png": "/static/media/example.cbc080c82400a7b85792.png",
+    "static/media/header-track.webp": "/static/media/header-track.6b30409ac82088b8a17d.webp",
     "static/media/logo-kzscz.png": "/static/media/logo-kzscz.4f53d1fa0473c167b530.png",
-    "static/media/logo-cccz.png": "/static/media/logo-cccz.a2b8fab09e7a677344fa.png",
-    "static/media/skier2.png": "/static/media/skier2.16c882f829e9b23d6928.png",
+    "static/media/shirts.webp": "/static/media/shirts.3c8c6d2f020b68999e47.webp",
+    "static/media/logo-cccz-cropped.png": "/static/media/logo-cccz-cropped.21822ff3482b05352051.png",
+    "static/media/header-track-small.webp": "/static/media/header-track-small.5c08761a1f66cd1a849b.webp",
+    "static/media/skier.png": "/static/media/skier.d78def57f7189b63e21a.png",
     "static/media/Id91_2102245016_2010.png": "/static/media/Id91_2102245016_2010.e33e9024e70e2d3f56ee.png",
     "static/media/Id85_2100411762_2010.png": "/static/media/Id85_2100411762_2010.ce336643a84543302de7.png",
     "static/media/Id55_297927260_0300.png": "/static/media/Id55_297927260_0300.364b4eba5ac937e3ba71.png",
@@ -52,15 +54,12 @@
     "static/media/Id37_45454575_2010.png": "/static/media/Id37_45454575_2010.2d3d00ca58849ead4e1e.png",
     "static/media/Id61_123_7845000207_0100.png": "/static/media/Id61_123_7845000207_0100.eeabe4e19e2fe6094d27.png",
     "index.html": "/index.html",
-    "static/media/facebook.svg": "/static/media/facebook.ca0ea9eec9d586d7487660920e95810f.svg",
-    "static/media/chevron-down.svg": "/static/media/chevron-down.bdc5512bebaafee5cfb979d7683ecb5e.svg",
-    "static/media/chevron-up.svg": "/static/media/chevron-up.0fab3e8c7e4f106fee079a2fdd13ffa2.svg",
-    "main.2cb45595.css.map": "/static/css/main.2cb45595.css.map",
-    "main.cf501ddc.js.map": "/static/js/main.cf501ddc.js.map",
+    "main.c93d9657.css.map": "/static/css/main.c93d9657.css.map",
+    "main.491f5415.js.map": "/static/js/main.491f5415.js.map",
     "496.125a84ae.chunk.js.map": "/static/js/496.125a84ae.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.2cb45595.css",
-    "static/js/main.cf501ddc.js"
+    "static/css/main.c93d9657.css",
+    "static/js/main.491f5415.js"
   ]
 }
