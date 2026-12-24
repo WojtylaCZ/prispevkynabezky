@@ -223,7 +223,7 @@ export const data: Array<District> = [
       },
       {
         id: 28,
-        name: "Špindlerův Mlýn - Buď fit",
+        name: "Špindlerův Mlýn",
         slug: "spindleruvmlyn",
         operator: "Město Špindlerův Mlýn",
         bankAccountNumber: "19-1928601/0100",
@@ -354,7 +354,7 @@ export const data: Array<District> = [
         url: null,
         qrImage: null,
         facebookPageUrl: "https://www.facebook.com/bezkysneznik/",
-        checkedAt: "11.1.2026",
+        checkedAt: "23.12.2026",
       },
     ],
   },
@@ -409,7 +409,7 @@ export const data: Array<District> = [
         // qrImage: Id43_293272551_0300,
         qrImage: null,
         facebookPageUrl: "",
-        checkedAt: "11.1.2026",
+        checkedAt: "23.12.2026",
       },
       {
         id: 44,
@@ -423,7 +423,7 @@ export const data: Array<District> = [
         url: "https://www.orlickezahori.eu",
         qrImage: Id44_296969346_0300,
         facebookPageUrl: "https://www.facebook.com/orlickezahori.eu",
-        checkedAt: "11.1.2026",
+        checkedAt: "23.12.2026",
       },
       {
         id: 41,
@@ -454,7 +454,7 @@ export const data: Array<District> = [
         url: "http://zivotnadylen.cz/bezecke%2Dtrate%2Dpod%2Ddyleni/ds-1003",
         qrImage: Id121_3533910_8030,
         facebookPageUrl: "https://www.facebook.com/zivotnadylen",
-        checkedAt: "11.1.2026",
+        checkedAt: "23.12.2026",
       },
       {
         id: 122,
@@ -524,7 +524,7 @@ export const data: Array<District> = [
         url: "http://isenzor.cz/vodnik",
         qrImage: Id54_19_722281_0100,
         facebookPageUrl: "https://www.facebook.com/skisumavavimperk",
-        checkedAt: "1.5.2025",
+        checkedAt: "23.12.2026",
       },
       {
         id: 55,
@@ -569,7 +569,7 @@ export const data: Array<District> = [
         url: "https://www.hojna-voda.eu/index.php/bezky",
         qrImage: Id91_2102245016_2010,
         facebookPageUrl: null,
-        checkedAt: "11.1.2026",
+        checkedAt: "23.12.2026",
       },
     ],
   },
