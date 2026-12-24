@@ -26,14 +26,9 @@
     "predeploy": "yarn build",
     "deploy": "gh-pages -d build",
     "postbuild": "ts-node src/tooling/prerender.ts",
-    "qr:generate": "ts-node src/tooling/qrcode-generator.ts",
-    "qr:validate": "ts-node src/tooling/qrcode-validator.ts"
+    "qr:generate": "ts-node src/tooling/qrcode-generator.ts"
   },
   "reactSnap": {
-    "include": [
-      "/en",
-      "/cs"
-    ],
     "skipThirdPartyRequests": true
   },
   "eslintConfig": {

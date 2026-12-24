@@ -1,65 +1,122 @@
 {
   "meta": {
-    "title": "Donations for cross-country ski trails in Czechia made easy",
-    "description": "Cross-country ski trails do not groom themselves. Support their maintenance easily, in one place, with links to official collections and websites.",
-    "trailparkTitle": "{{name}}: donate for cross-country ski trails | PříspěvkyNaBěžky.cz",
-    "trailparkDescription": "Support cross-country ski trail grooming in {{name}}. Bank account {{account}} and a QR code for payment. Operator: {{operator}}",
-    "trailparkNoAccount": "Cross-country ski trails in {{name}}: who grooms them and where to find donation information. Operator: {{operator}}"
+    "title": "Support cross-country ski trails in Czechia",
+    "description": "Cross-country ski trails don't groom themselves. Chip in for their upkeep: it's easy, all in one place, with links to official fundraisers and websites.",
+    "donateTitle": "How to donate | PříspěvkyNaBěžky.cz",
+    "trailparkTitle": "{{name}}: support cross-country ski trails | PříspěvkyNaBěžky.cz",
+    "trailparkDescription": "Help keep the cross-country ski trails in {{name}} groomed. Bank account {{account}} and a payment QR code. Maintained by {{operator}}",
+    "trailparkNoAccount": "Cross-country ski trails in {{name}}: who grooms them and where to find out about donating. Maintained by {{operator}}"
   },
   "menu": {
-    "districts": "Areas and trails",
+    "label": "Main menu",
+    "districts": "Trails",
     "donate": "How to donate",
     "about": "About"
   },
   "titles": {
-    "mainH1": "Donations for cross-country ski trails made easy",
-    "donateH2": "How to donate",
-    "donateH2toPNB": "Support this website",
-    "aboutH2": "About this website",
-    "error": "There is no groomed trail here.",
-    "jumpHome": "Go to homepage"
+    "mainH1": "An easy way to support the ski trails you love",
+    "others": "{{region}}: more trails",
+    "mapycz": "Also on Mapy.com",
+    "donate": "How to donate",
+    "support": "Support this site",
+    "about": "About this site",
+    "author": "Who's behind it",
+    "press": "Featured in",
+    "error": "This trail hasn't been groomed",
+    "jumpHome": "Back to the start"
+  },
+  "regions": {
+    "label": "Mountain ranges",
+    "all": "All",
+    "choose": "Where do you ski?",
+    "chooseOther": "choose another mountain range",
+    "showAll": "Show all trails",
+    "allTrailparks": "All trails"
   },
   "text": {
-    "introLinePNB": "A list of clubs and areas across Czechia with their payment details, so you can support the grooming and maintenance of their cross-country ski trails.",
-    "introLineKosile": "This is a non-profit website. You can support its running and further development by buying a premium Czech handmade shirt from <1>Košile od Uhlíře</1>, which I, the author, make.",
-    "introLineKZS": "For current snow and trail conditions, visit our partner website <1>www.kamzasnehem.cz</1>.",
-    "introLineMapycz": "You can also find out how to donate at trail starting points on <1>Mapy.cz</1>.",
-    "about": {
-      "1": "Putting on your skis and heading out on the trail costs almost nothing. Maintaining the trails does.",
-      "2": "The trails are groomed by various clubs and associations, funded by public donations and state contributions.",
-      "3": "I created this non-profit website to make supporting cross-country ski trails simple, quick and modern.",
-      "4": "It lists only the areas for which I found a bank account number or an active Facebook page.",
-      "5": "Featured in:"
+    "intro": "Your money goes straight to the people who groom them.",
+    "introKZS": "For the latest snow and trail conditions, visit our partner site <a>www.kamzasnehem.cz</a>.",
+    "mapycz": "You'll also find donation details at trailheads on <a>Mapy.com</a>.",
+    "howToQr": "Scan the QR code in your Czech banking app. The account number, message and variable symbol are filled in for you.",
+    "howToAccount": "No phone handy? Just type in the account number. The money goes straight to the club or municipality; this site only shows you where to send it.",
+    "error": "We couldn't find this page. Head back to the homepage to get back on track."
+  },
+  "donate": {
+    "intro": "With an ordinary bank transfer to the people who groom the trails.",
+    "title": "Choose a trail and donate",
+    "example": "Here's what a trail card looks like, using {{name}} as an example:",
+    "chooseTrailpark": "Choose a trail",
+    "app": {
+      "title": "Paying with a Czech banking app",
+      "text": "Scan the QR code in the app and the payment details will be filled in for you."
+    },
+    "noApp": {
+      "title": "Paying without a phone",
+      "text": "Every trail also lists its bank account number. You can use it to double-check the details in the QR code, too."
+    },
+    "recipient": {
+      "title": "Where the money goes",
+      "text": "Straight to the account of the groomer, volunteer or club. This site only displays the payment details."
+    },
+    "check": {
+      "title": "How to check it has arrived",
+      "text": "If the club has a public account, you'll find a link to it on the card. You can look up your payment there."
+    }
+  },
+  "about": {
+    "intro": "A non-profit site for cross-country ski trails.",
+    "motto": "Putting on your skis and heading out into the snow costs next to nothing. Looking after the trails does not.",
+    "why": "The trails are maintained by various clubs and associations, with the help of public donations and state funding. I built this site to make supporting them simple, quick and modern.",
+    "what": "The site only lists places where I found a bank account number or an active Facebook page.",
+    "author": "This site was created by <a>Vojtěch Uhlíř</a>, a sports lover, cross-country skiing enthusiast and software developer.",
+    "improbox": "Into improv shows or improvised stand-up? Take a look at <a>improbox.cz</a>, the home of Czech improv. I built that site too.",
+    "contact": "Spotted a mistake or something missing? <a>Drop me a line</a>."
+  },
+  "banner": {
+    "label": "Support this site",
+    "link": "Browse linen shirts by Košile od Uhlíře",
+    "default": {
+      "title": "Do you find this site useful?",
+      "text": "It's non-profit and I run it on my own. If you'd like to support me, you can buy a finely made 100% linen shirt, sewn in Czechia, which I create and sell under my own brand."
     },
     "donate": {
-      "1": "Your donation is sent as a regular bank transfer. The account belongs directly to the trail groomer, volunteer or club. This website only displays the payment details and takes no cut of your donation.",
-      "2": "If you have a Czech mobile banking app, scan the QR code and the payment details will be filled in automatically.",
-      "3": "Each area also lists the bank account number, in case you don't use a mobile app or want to check the details in the QR code.",
-      "4": "If the club has a public (transparent) bank account, its card also includes a link to it, so you can check that your money has arrived."
-    },
-    "madeBy": "This non-profit website was created by <1>Vojtěch Uhlíř</1>, a sportsman, cross-country skiing enthusiast and software engineer.",
-    "alsoMade": "Do you like improv shows and improvised stand-up? Check out <1>www.improbox.cz</1>! I also made this website, the hub of the Czech improv scene.",
-    "footerLine2": "Is something wrong or missing?",
-    "footerLine3": "Write to me and let me know! ✍️"
+      "title": "The best way: buy a shirt",
+      "text": "This site is non-profit and I run it on my own. I also make Košile od Uhlíře linen shirts, with both the fabric and the sewing from Czechia."
+    }
+  },
+  "footer": {
+    "shirtsTitle": "The shirt that keeps this site going",
+    "shirtsText": "This site doesn't make any money. When you buy a linen shirt from me, you help me run and improve it.",
+    "shirtsLink": "Choose a shirt",
+    "madeBy": "A non-profit site created and maintained by Vojtěch Uhlíř.",
+    "madeByWithShirts": "A non-profit site created and maintained by Vojtěch Uhlíř. You can support it by buying a <a>linen shirt from Košile od Uhlíře</a>.",
+    "contact": "Something missing or not quite right? <a>Let me know</a>.",
+    "credits": "For snow and trail conditions, see <kzs>kamzasnehem.cz</kzs>. Trail photo: Tiia Monto, <license>CC BY-SA 4.0</license>, Wikimedia Commons, lightened."
   },
   "alt": {
-    "qrCode": "Donation QR code: {{name}}",
-    "facebook": "Facebook: {{name}}",
-    "mapycz": "Donation link for a cross-country ski area on Mapy.cz",
-    "example": "Example of an area card with a QR code and bank account number"
+    "qrCode": "QR code for donating: {{name}}",
+    "mapycz": "Donation link for a cross-country skiing area on Mapy.com",
+    "shirts": "Colourful linen shirts on hangers"
   },
   "trailpark": {
-    "showDetailsH6": "Show details",
-    "hideDetailsH6": "Hide details",
-    "qrCodeH5": "QR code for payment:",
-    "accountNumberH5": "Bank account number:",
-    "publicAccountH6": "Public account",
-    "variableSymbolH5": "Variable symbol:",
-    "copyLinkH5": "Copy link:",
-    "copyLink": "Copy",
-    "linkCopied": "Copied",
+    "donate": "Donate",
+    "show": "View",
+    "close": "Close",
+    "qrCode": "Payment QR code",
+    "amountNote": "You set the amount in your bank.",
+    "accountNumber": "Bank account number",
+    "accountUnknown": "Not known yet.",
+    "variableSymbol": "Variable symbol",
+    "publicAccount": "Public account",
+    "publicAccountLink": "View payments",
+    "operator": "Maintained by",
     "open": "Open",
-    "operatorH5": "Operator:",
-    "lastUpdatedAt": "Last updated "
+    "link": "Link to this trail",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "checkedAt": "Details checked",
+    "website": "Website"
   }
 }

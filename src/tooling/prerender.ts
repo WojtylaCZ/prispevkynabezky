@@ -14,14 +14,19 @@ const trailparkPaths = data
   .flatMap((district) => district.trailparks)
   .map((trailpark) => `/oblast/${trailpark.slug}`);
 
+const pagePaths = ["", "/jak-prispet", "/o-webu", ...trailparkPaths];
+
 // The trailing slash matches links on the site, otherwise react-snap crawls every page twice.
-const includePaths = trailparkPaths.flatMap((p) => [`${p}/`, `/en${p}/`]);
+const includePaths = [
+  ...pagePaths.flatMap((p) => [`${p}/`, `/en${p}/`]),
+  // Nothing links to these old addresses any more, but they still have to work.
+  "/cs/",
+  "/cs/jak-prispet/",
+  "/cs/o-webu/",
+];
 
 // Default (Czech) pages have no locale prefix, /cs/... are only duplicates of them.
-const sitemapPaths = ["", "/jak-prispet", "/o-webu", ...trailparkPaths].flatMap((p) => [
-  p,
-  `/en${p}`,
-]);
+const sitemapPaths = pagePaths.flatMap((p) => [p, `/en${p}`]);
 
 const writeSitemap = () => {
   const urls = sitemapPaths.map((p) => `  <url><loc>${homepage}${p}/</loc></url>`);
@@ -49,7 +54,7 @@ run({
   publicPath: "/",
   fixWebpackChunksIssue: false,
   ...reactSnap,
-  include: [...reactSnap.include, ...includePaths],
+  include: includePaths,
 })
   .then(() => {
     checkPages();

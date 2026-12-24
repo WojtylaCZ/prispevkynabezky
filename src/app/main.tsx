@@ -1,149 +1,107 @@
-import { useEffect } from "react";
-import { Image, Stack } from "react-bootstrap";
-import { DistrictSection } from "./district";
-import Skier from "../assets/img/skier2.png";
+import { useEffect, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import Mapycz from "../assets/img/example-mapycz.webp";
-
-import { data } from "../assets/data/data-new";
-import { useNavigate, useParams } from "react-router-dom";
-
-import { useTranslation, Trans } from "react-i18next";
-import { HeaderBar } from "./header-bar";
-import { supportedLocales } from "./i18n";
+import { ExternalLink } from "./external-link";
 import { FooterBar } from "./footer-bar";
-import { PageContent } from "./page-content";
-import { PageHeaderImage } from "./page-header-image";
-import { LineSeparator } from "./line-separator";
-import { usePageMeta } from "./page-meta";
+import { HeaderBar } from "./header-bar";
+import { Hero } from "./hero";
+import { getPagePath, usePageMeta } from "./page-meta";
+import { regions } from "./regions";
+import { ShirtBanner } from "./shirt-banner";
+import { TrailparkCard } from "./trailpark";
+import { useLocale } from "./use-locale";
+import { useValidPage } from "./use-valid-page";
 
-export const Main = () => {
-  const navigate = useNavigate();
-  const { t } = useTranslation();
-
-  const { trailparkSlug, locale } = useParams();
-
-  const trailpark = data
-    .flatMap((district) => district.trailparks)
-    .find((t) => t.slug === trailparkSlug);
-
-  usePageMeta(
-    trailpark ? `oblast/${trailpark.slug}` : "",
-    trailpark ? t("meta.trailparkTitle", { name: trailpark.name }) : t("meta.title"),
-    trailpark &&
-      t(trailpark.bankAccountNumber ? "meta.trailparkDescription" : "meta.trailparkNoAccount", {
-        name: trailpark.name,
-        operator: trailpark.operator,
-        account: trailpark.bankAccountNumber,
-      })
-  );
+/** Region from the URL hash. Known only after the first render, which must match the static HTML. */
+const useSelectedRegionId = () => {
+  const { hash } = useLocation();
+  const [selectedId, setSelectedId] = useState<string>();
 
   useEffect(() => {
-    if (locale && !supportedLocales.includes(locale)) {
-      navigate("/", { replace: true });
-    }
-    const slugs = data.flatMap((district) => district.trailparks).map((t) => t.slug);
-    if (trailparkSlug && !slugs.includes(trailparkSlug)) {
-      navigate("/", { replace: true });
-    }
-  }, [navigate, trailparkSlug, locale]);
+    setSelectedId(regions.find(({ id }) => `#${id}` === hash)?.id);
+  }, [hash]);
 
-  const districtsList = data.map((district, id) => (
-    <DistrictSection
-      key={id}
-      name={district.name}
-      trailparks={district.trailparks}
-      isFirst={id === 0}
-    />
-  ));
+  // Hiding the other regions moves the selected one, so the browser's own scroll is not enough.
+  useEffect(() => {
+    if (selectedId) {
+      document.getElementById(selectedId)?.scrollIntoView();
+    }
+  }, [selectedId]);
+
+  return selectedId;
+};
+
+export const Main = () => {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const selectedId = useSelectedRegionId();
+  const mapyUrl = locale === "en" ? "https://mapy.com/en" : "https://mapy.cz/s/bukabaruru";
+
+  usePageMeta("", t("meta.title"));
+  useValidPage();
+
+  const bannerRegionId = selectedId || regions[0].id;
 
   return (
     <>
       <HeaderBar />
-      <PageHeaderImage />
+      <main>
+        <Hero currentRegionId={selectedId} isHomepage />
 
-      <PageContent>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textAlign: "center",
-          }}
-        >
-          <span>{t("text.introLinePNB")}</span>
+        <div id="oblasti" className="content contentHome gutter">
+          {regions.map((region, index) => (
+            <section
+              key={region.id}
+              id={region.id}
+              className="region"
+              hidden={!!selectedId && selectedId !== region.id}
+            >
+              <h2>{region.name}</h2>
+              <div className="cards">
+                {region.trailparks.map((trailpark, trailparkIndex) => (
+                  <TrailparkCard
+                    key={trailpark.slug}
+                    trailpark={trailpark}
+                    isInitiallyExpanded={index === 0 && trailparkIndex === 0}
+                  />
+                ))}
+              </div>
+              {region.id === bannerRegionId && <ShirtBanner />}
+            </section>
+          ))}
 
-          <LineSeparator />
-          <span>
-            <Trans i18nKey="text.introLineKosile">
-              before
-              <a href={"https://www.kosileoduhlire.cz"} target="_blank" rel="noopener noreferrer">
-                wwww.kosileoduhlire.cz
-              </a>
-              after
-            </Trans>
-          </span>
-          <hr
-            style={{
-              width: "100px",
-              color: "#f7b500",
-              border: 0,
-              borderTop: "1px solid",
-              opacity: "90%",
-            }}
-          />
-          <span>
-            <Trans i18nKey="text.introLineKZS">
-              before
-              <a href={"https://www.kamzasnehem.cz"} target="_blank" rel="noopener noreferrer">
-                wwww.kamzasnehem.cz
-              </a>
-              after
-            </Trans>
-          </span>
-        </div>
-        <Stack
-          id="oblasti"
-          gap={5}
-          style={{
-            marginTop: "25px",
-          }}
-        >
-          {districtsList}
-        </Stack>
-        <LineSeparator />
-        <span>
-          <Trans i18nKey="text.introLineMapycz">
-            before
-            <a href={"https://mapy.cz/s/bukabaruru"} target="_blank" rel="noopener noreferrer">
-              wwww.mapy.cz
+          {selectedId && (
+            <a className="button showAll" href={`${getPagePath(locale, "")}#oblasti`}>
+              {t("regions.showAll")}
             </a>
-            after
-          </Trans>
-        </span>
-        <a href={"https://mapy.cz/s/bukabaruru"} target="_blank" rel="noopener noreferrer">
-          <Image
-            loading="lazy"
-            width={1200}
-            height={1225}
-            src={Mapycz}
-            alt={t("alt.mapycz")}
-            style={{
-              maxWidth: "600px",
-              width: "100%",
-              height: "auto",
-            }}
-          />
-        </a>
-        <Image
-          src={Skier}
-          alt=""
-          style={{
-            maxWidth: "300px",
-            width: "100%",
-          }}
-        />
-      </PageContent>
-      <FooterBar />
+          )}
+
+          <section className="mapy">
+            <div>
+              <h2>{t("titles.mapycz")}</h2>
+              <p>
+                <Trans
+                  i18nKey="text.mapycz"
+                  components={{ a: <ExternalLink href={mapyUrl} /> }}
+                />
+              </p>
+            </div>
+            <ExternalLink href={mapyUrl}>
+              <img loading="lazy" width={1200} height={1225} src={Mapycz} alt={t("alt.mapycz")} />
+            </ExternalLink>
+          </section>
+        </div>
+
+        <section className="howTo gutter">
+          <div className="howToContent">
+            <h2>{t("titles.donate")}</h2>
+            <p>{t("text.howToQr")}</p>
+            <p>{t("text.howToAccount")}</p>
+          </div>
+        </section>
+      </main>
+      <FooterBar withShirts />
     </>
   );
 };

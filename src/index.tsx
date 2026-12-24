@@ -1,9 +1,7 @@
 import React from "react";
 import reportWebVitals from "./cra/reportWebVitals";
-import "bootstrap/dist/css/bootstrap.min.css";
 
-import { hydrateRoot } from "react-dom/client";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 
 import "./index.css";
 import "./app/i18n";

@@ -1,91 +1,62 @@
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { FooterBar } from "./footer-bar";
 import { HeaderBar } from "./header-bar";
-import { PageContent } from "./page-content";
-import { PageHeaderImage } from "./page-header-image";
-import { usePageMeta } from "./page-meta";
-import { Image } from "react-bootstrap";
-import Skier from "../assets/img/skier2.png";
-import Example from "../assets/img/example.png";
+import { PageHeader } from "./page-header";
+import { getPagePath, usePageMeta } from "./page-meta";
+import { regions } from "./regions";
+import { ShirtBanner } from "./shirt-banner";
+import { TrailparkDetail } from "./trailpark";
+import { useLocale } from "./use-locale";
+import { useValidPage } from "./use-valid-page";
+
+// A card with a transparent bank account, which the page mentions.
+const example = regions[0].trailparks.find(({ slug }) => slug === "korenov")!;
+
+const tips = ["app", "noApp", "recipient", "check"];
 
 export const DonatePage = () => {
   const { t } = useTranslation();
+  const locale = useLocale();
 
-  usePageMeta("jak-prispet", `${t("titles.donateH2")} | PříspěvkyNaBěžky.cz`);
+  usePageMeta("jak-prispet", t("meta.donateTitle"));
+  useValidPage();
 
   return (
     <>
       <HeaderBar />
-      <PageHeaderImage />
-      <PageContent>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textAlign: "center",
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: "Kaushan Script",
-              color: "#f7b500",
-              marginBottom: "24px",
-              fontSize: "calc(1.775rem + 1.1vw)",
-            }}
-          >
-            {t("titles.donateH2")}
-          </h2>
-          <span>{t("text.donate.1")}</span>
-          <br />
-          <span>{t("text.donate.2")}</span>
-          <br />
-          <Image
-            src={Example}
-            alt={t("alt.example")}
-            style={{
-              maxWidth: "600px",
-              width: "100%",
-            }}
-          />
+      <main>
+        <PageHeader title={t("titles.donate")}>
+          <p>{t("donate.intro")}</p>
+        </PageHeader>
 
-          <br />
+        <div className="content gutter">
+          <h2>{t("donate.title")}</h2>
+          <p className="lead">{t("donate.example", { name: example.name })}</p>
+          <div className="card cardStandalone">
+            <TrailparkDetail trailpark={example} />
+          </div>
 
-          <span>{t("text.donate.3")}</span>
-          <br />
-          <span>{t("text.donate.4")}</span>
+          <div className="tips">
+            {tips.map((tip) => (
+              <section key={tip}>
+                <h3>{t(`donate.${tip}.title`)}</h3>
+                <p>{t(`donate.${tip}.text`)}</p>
+              </section>
+            ))}
+          </div>
 
-          <br />
-          <h2
-            style={{
-              fontFamily: "Kaushan Script",
-              color: "#f7b500",
-              marginBottom: "24px",
-              fontSize: "calc(1.775rem + 1.1vw)",
-            }}
-          >
-            {t("titles.donateH2toPNB")}
-          </h2>
-          <span style={{ textAlign: "center" }}>
-            <Trans i18nKey="text.introLineKosile">
-              before
-              <a href={"https://www.kosileoduhlire.cz"} target="_blank" rel="noopener noreferrer">
-                wwww.kosileoduhlire.cz
-              </a>
-              after
-            </Trans>
-          </span>
-          <br />
-          <Image
-            src={Skier}
-            alt=""
-            style={{
-              maxWidth: "300px",
-              width: "100%",
-            }}
-          />
+          <p className="arrowLinkRow">
+            <a className="arrowLink" href={`${getPagePath(locale, "")}#oblasti`}>
+              {t("donate.chooseTrailpark")}
+            </a>
+          </p>
+
+          <section className="support">
+            <h2>{t("titles.support")}</h2>
+            <ShirtBanner variant="donate" />
+          </section>
         </div>
-      </PageContent>
+      </main>
       <FooterBar />
     </>
   );

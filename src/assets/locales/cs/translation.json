@@ -2,70 +2,121 @@
   "meta": {
     "title": "Příspěvky na úpravy běžkařských tras a stop jednoduše.",
     "description": "Stopy a trasy na běžky se ve sněhu nedělají samy. Přispěj na jejich úpravu! Přehledně, jednoduše a na jednom místě. S odkazy na oficiální sbírky a weby.",
+    "donateTitle": "Jak přispět? | PříspěvkyNaBěžky.cz",
     "trailparkTitle": "{{name}}: příspěvek na úpravu běžeckých stop | PříspěvkyNaBěžky.cz",
     "trailparkDescription": "Přispějte na úpravu běžeckých stop v lokalitě {{name}}. Číslo účtu {{account}} a QR kód pro platbu. Provozovatel: {{operator}}",
     "trailparkNoAccount": "Běžecké stopy v lokalitě {{name}}: kdo je upravuje a kde najít informace o příspěvku. Provozovatel: {{operator}}"
   },
   "menu": {
-    "districts": "Oblasti a tratě",
-    "donate": "Jak přispět?",
+    "label": "Hlavní menu",
+    "districts": "Lokality",
+    "donate": "Jak přispět",
     "about": "O webu"
   },
-
   "titles": {
-    "mainH1": "Příspěvky na běžkařské tratě jednoduše",
-    "donateH2": "Jak přispět?",
-    "donateH2toPNB": "Podpořte tento web",
-    "aboutH2": "O webu",
-
-    "error": "Tady chybí udržovaná trať.",
-    "jumpHome": "Přejít na začátek"
+    "mainH1": "Přispějte na stopu, po které jezdíte, jednoduše",
+    "others": "{{region}}: další lokality",
+    "mapycz": "Příspěvky i na Mapy.cz",
+    "donate": "Jak přispět",
+    "support": "Podpořte tento web",
+    "about": "O webu",
+    "author": "Kdo za ním stojí",
+    "press": "O webu napsali",
+    "error": "Tady chybí udržovaná trať",
+    "jumpHome": "Přejít na start"
+  },
+  "regions": {
+    "label": "Pohoří",
+    "all": "Všechny",
+    "choose": "Vyberte hory, kde jezdíte:",
+    "chooseOther": "vybrat jiné hory",
+    "showAll": "Zobrazit všechny lokality",
+    "allTrailparks": "Všechny lokality"
   },
   "text": {
-    "introLinePNB": "Seznam spolků a oblastí z celého Česka s platebními údaji, jak jim přispět za jejich úpravu a údržbu běžkařských tratí.",
-    "introLineKosile": "Toto je neziskový dobroweb. Přispějte na jeho provoz a další rozvoj, ideálně nákupem kvalitní, české, ručně šité <1>košile od Uhlíře</1>, kterou jako autor nabízím.",
-    "introLineKZS": "Aktuální info o stavu sněhu a jednotlivých tratí na partnerském webu <1>www.kamzasnehem.cz</1>.",
-    "introLineMapycz": "Jak přispět na běžky v dané lokalitě můžete nalézt také na nástupních místech tratí na <1>Mapy.cz</1>.",
-
-    "about": {
-      "1": "Obout si běžky a vyrazit bílou stopou skoro nic nestojí. Údržba tratí ale ano.",
-      "2": "Stopy udržují různé kluby a spolky za pomoci občanských sbírek a státních příspěvků.",
-      "3": "Tento dobroweb jsem vytvořil, aby šlo přispět a podpořit úpravu běžkařských tratí jednoduše, rychle a moderně.",
-      "4": "Jsou tu pouze areály, u kterých jsem našel číslo účtu nebo aktivní facebookovou stránku.",
-      "5": "O webu napsali:"
+    "intro": "Peníze jdou rovnou těm, kdo stopy upravují.",
+    "introKZS": "Aktuální info o stavu sněhu a jednotlivých tratí na partnerském webu <a>www.kamzasnehem.cz</a>.",
+    "mapycz": "Jak přispět na běžky v dané lokalitě, najdete také u nástupních míst tratí na <a>Mapy.cz</a>.",
+    "howToQr": "V aplikaci své banky naskenujte QR kód. Účet, zpráva i symbol se vyplní samy.",
+    "howToAccount": "Bez mobilu opište číslo účtu. Peníze jdou přímo spolku nebo obci, tento web je jen ukazuje.",
+    "error": "Tuhle stránku jsme nenašli. Zpátky do stopy se dostanete přes úvod."
+  },
+  "donate": {
+    "intro": "Klasickým převodem na účet toho, kdo stopy upravuje.",
+    "title": "Vyberte lokalitu a zaplaťte",
+    "example": "Takhle vypadá karta lokality, tady třeba {{name}}:",
+    "chooseTrailpark": "Vybrat lokalitu",
+    "app": {
+      "title": "Máte aplikaci banky v mobilu",
+      "text": "Naskenujte v ní QR kód. Platba danému spolku se vám předvyplní."
     },
-
+    "noApp": {
+      "title": "Platíte bez mobilu",
+      "text": "U každé lokality je i samotné číslo účtu. Hodí se také, když si chcete ověřit údaje z QR kódu."
+    },
+    "recipient": {
+      "title": "Kam peníze jdou",
+      "text": "Přímo na účet daného rolbaře, dobrovolníka nebo spolku. Tento web jen zobrazuje platební údaje."
+    },
+    "check": {
+      "title": "Jak zjistíte, že dorazily",
+      "text": "Má-li spolek transparentní účet, najdete na kartě odkaz. Tam si platbu zkontrolujete."
+    }
+  },
+  "about": {
+    "intro": "Neziskový dobroweb pro běžkařské stopy.",
+    "motto": "Obout si běžky a vyrazit bílou stopou skoro nic nestojí. Údržba tratí ale ano.",
+    "why": "Stopy udržují různé kluby a spolky za pomoci občanských sbírek a státních příspěvků. Tento dobroweb jsem vytvořil, aby šlo přispět na úpravu běžkařských tratí jednoduše, rychle a moderně.",
+    "what": "Jsou tu pouze areály, u kterých jsem našel číslo účtu nebo aktivní facebookovou stránku.",
+    "author": "Web vytvořil <a>Vojtěch Uhlíř</a>, sportovec, nadšenec do běžek a programátor.",
+    "improbox": "Znáte improvizační vystoupení, impro standupy nebo impro show? Koukněte na <a>improbox.cz</a>, centrum české improvizace. Jsem autorem i tohoto webu.",
+    "contact": "Je něco špatně nebo něco chybí? <a>Napište a dejte mi vědět</a>."
+  },
+  "banner": {
+    "label": "Podpora webu",
+    "link": "Prohlédnout lněné košile od Uhlíře",
+    "default": {
+      "title": "Je vám tenhle web užitečný?",
+      "text": "Je neziskový a starám se o něj sám. Pokud byste mě chtěli podpořit, můžete nákupem precizní 100% lněné košile ušité v Česku, kterou pod svou značkou tvořím a nabízím."
+    },
     "donate": {
-      "1": "Příspěvek se zasílá jako klasický převod peněz na účet. Cílový účet je přímo daného rolbaře, dobrovolníka, spolku. Tento web pouze zobrazuje dané platební informace.",
-      "2": "Pokud máte aplikaci banky v mobilu, můžete využít QR kód, který naskenujete a platba danému spolku se vám automaticky předvyplní.",
-      "3": "U každé oblasti je uvedeno i samotné číslo účtu, pokud mobilní aplikaci nepoužíváte nebo si chcete ověřit platnost informací z QR kódu.",
-      "4": "Pokud daný spolek či organizace vede svůj bankovní účet jako transparentní, v kartě oblasti je uveden také odkaz. Můžete si tak například zkontrolovat, že vaše peníze v pořádku dorazily."
-    },
-
-    "madeBy": "Tento dobročinný web vytvořil <1>Vojtěch Uhlíř</1>, sportovec, nadšenec do běžek a programátor.",
-    "alsoMade": "Znáte improvizační vystoupení, impro standupy nebo impro show? Koukněte na <1>www.improbox.cz</1>! Jsem také autorem tohoto webu, který je centrem české improvizace.",
-
-    "footerLine2": "Je něco špatně nebo něco chybí?",
-    "footerLine3": "Napište a dejte mi vědět! ✍️"
+      "title": "Nejlépe nákupem košile",
+      "text": "Web je neziskový a starám se o něj sám. Lněné košile od Uhlíře nabízím jako jeho autor, látka i šití jsou z Česka."
+    }
+  },
+  "footer": {
+    "shirtsTitle": "Košile, která drží web při životě",
+    "shirtsText": "Dobroweb nic nevydělává. Když si ode mě koupíte lněnou košili, pomůžete ho provozovat a rozvíjet.",
+    "shirtsLink": "Vybrat košili",
+    "madeBy": "Neziskový dobroweb vytvořil a udržuje Vojtěch Uhlíř.",
+    "madeByWithShirts": "Neziskový dobroweb vytvořil a udržuje Vojtěch Uhlíř. Podpoříte ho nákupem <a>lněné košile od Uhlíře</a>.",
+    "contact": "Něco chybí nebo nesedí? <a>Dejte mi vědět</a>.",
+    "credits": "Stav sněhu a tratí najdete na <kzs>kamzasnehem.cz</kzs>. Fotografie stopy: Tiia Monto, <license>CC BY-SA 4.0</license>, Wikimedia Commons, zesvětleno."
   },
   "alt": {
     "qrCode": "QR kód pro příspěvek: {{name}}",
-    "facebook": "Facebook: {{name}}",
     "mapycz": "Odkaz na příspěvky u běžeckého areálu na Mapy.cz",
-    "example": "Ukázka karty lokality s QR kódem a číslem účtu"
+    "shirts": "Barevné lněné košile na ramínkách"
   },
   "trailpark": {
-    "showDetailsH6": "Zobrazit detail",
-    "hideDetailsH6": "Skrýt detail",
-    "qrCodeH5": "QR kód pro platbu:",
-    "accountNumberH5": "Číslo účtu:",
-    "publicAccountH6": "Transparentní účet",
-    "variableSymbolH5": "Variabilní symbol:",
-    "copyLinkH5": "Zkopírovat odkaz:",
-    "copyLink": "Kopírovat",
-    "linkCopied": "Zkopírováno",
+    "donate": "Přispět",
+    "show": "Zobrazit",
+    "close": "Zavřít",
+    "qrCode": "QR kód pro platbu",
+    "amountNote": "Částku zvolíte v bance.",
+    "accountNumber": "Číslo účtu",
+    "accountUnknown": "Zatím ho neznáme.",
+    "variableSymbol": "Variabilní symbol",
+    "publicAccount": "Transparentní účet",
+    "publicAccountLink": "Zobrazit platby",
+    "operator": "Provozovatel",
     "open": "Otevřít",
-    "operatorH5": "Provozovatel:",
-    "lastUpdatedAt": "Naposledy aktualizováno "
+    "link": "Odkaz na lokaci",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno",
+    "copyLink": "Kopírovat odkaz",
+    "linkCopied": "Odkaz zkopírován",
+    "checkedAt": "Údaje ověřeny",
+    "website": "Web"
   }
 }

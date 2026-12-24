@@ -1,13 +1,10 @@
-import React, { MouseEvent, useCallback, useEffect, useState } from "react";
-import { Col, Collapse, Container, Image, Row, Stack } from "react-bootstrap";
-import { useParams } from "react-router-dom";
-
-import { ChevronDownIcon } from "../assets/icons/chevronDown";
-import { ChevronUpIcon } from "../assets/icons/chevronUp";
-import FacebookIcon from "../assets/icons/facebook.svg";
+import { MouseEvent, ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnalyticsEvents, sendAnalyticsEvent } from "./analytics";
+import { CopyButton } from "./copy-button";
 import { CopyLink } from "./copy-link";
+import { ExternalLink } from "./external-link";
+import { FacebookIcon, GlobeIcon } from "./icons";
 import { getPagePath } from "./page-meta";
 import { useLocale } from "./use-locale";
 
@@ -25,252 +22,165 @@ export type Trailpark = {
   checkedAt: string;
 };
 
-export const TrailparkCard = ({
-  trailpark,
-  isFirst,
-}: {
-  trailpark: Trailpark;
-  isFirst: boolean;
-}) => {
+const DetailItem = ({ label, children }: { label: string; children: ReactNode }) => (
+  <div>
+    <dt>{label}</dt>
+    <dd>{children}</dd>
+  </div>
+);
+
+export const TrailparkDetail = ({ trailpark }: { trailpark: Trailpark }) => {
   const { t } = useTranslation();
 
-  const locale = useLocale();
-  const { trailparkSlug } = useParams();
-  const [isExpanded, setIsExpanded] = useState(
-    trailparkSlug ? trailparkSlug === trailpark.slug : isFirst
+  return (
+    <div className="detail">
+      {trailpark.qrImage && (
+        <div className="detailQr">
+          <p className="detailLabel">{t("trailpark.qrCode")}</p>
+          <img
+            loading="lazy"
+            width={600}
+            height={600}
+            src={trailpark.qrImage}
+            alt={t("alt.qrCode", { name: trailpark.name })}
+          />
+          <p className="detailNote">{t("trailpark.amountNote")}</p>
+        </div>
+      )}
+
+      <dl className="detailAccount">
+        <DetailItem label={t("trailpark.accountNumber")}>
+          {trailpark.bankAccountNumber ? (
+            <>
+              <span className="detailNumber">{trailpark.bankAccountNumber}</span>
+              <CopyButton
+                text={trailpark.bankAccountNumber}
+                label={t("trailpark.accountNumber")}
+              />
+            </>
+          ) : (
+            <span className="detailValue">{t("trailpark.accountUnknown")}</span>
+          )}
+        </DetailItem>
+
+        {trailpark.variableSymbol && (
+          <DetailItem label={t("trailpark.variableSymbol")}>
+            <span className="detailNumber">{trailpark.variableSymbol}</span>
+            <CopyButton
+              text={String(trailpark.variableSymbol)}
+              label={t("trailpark.variableSymbol")}
+            />
+          </DetailItem>
+        )}
+
+        {trailpark.transparentBankAccountUrl && (
+          <DetailItem label={t("trailpark.publicAccount")}>
+            <ExternalLink href={trailpark.transparentBankAccountUrl} className="detailLink">
+              {t("trailpark.publicAccountLink")}
+              <GlobeIcon />
+            </ExternalLink>
+          </DetailItem>
+        )}
+
+        <DetailItem label={t("trailpark.operator")}>
+          <span className="detailValue">{trailpark.operator}</span>
+        </DetailItem>
+      </dl>
+
+      <div className="detailLinks">
+        <dl>
+          {trailpark.url && (
+            <DetailItem label={t("trailpark.website")}>
+              <ExternalLink href={trailpark.url} className="detailLink">
+                {trailpark.name}
+                <GlobeIcon />
+              </ExternalLink>
+            </DetailItem>
+          )}
+
+          {trailpark.facebookPageUrl && (
+            <DetailItem label="Facebook">
+              <ExternalLink href={trailpark.facebookPageUrl} className="detailLink">
+                {t("trailpark.open")}
+                <FacebookIcon />
+              </ExternalLink>
+            </DetailItem>
+          )}
+
+          <DetailItem label={t("trailpark.link")}>
+            <CopyLink id={trailpark.id} slug={trailpark.slug} />
+          </DetailItem>
+        </dl>
+        {/* single text node, otherwise hydration of pre-rendered HTML fails */}
+        <p className="detailChecked">{`${t("trailpark.checkedAt")} ${trailpark.checkedAt}`}</p>
+      </div>
+    </div>
   );
-  const ref = React.useRef<HTMLInputElement>(null);
+};
 
-  const scrollToTarget = () => {
-    if (ref && ref.current) {
-      const position = ref.current.getBoundingClientRect();
-      window.scrollTo({ top: position.top - 60, left: 0 });
-    }
-  };
-
-  useEffect(() => {
-    if (trailparkSlug === trailpark.slug) {
-      setIsExpanded(true);
-      scrollToTarget();
-      return;
-    }
-
-    if (!trailparkSlug) {
-      setIsExpanded(isFirst);
-      // window.scrollTo(0, 0);
-    }
-  }, [trailparkSlug, trailpark.slug, setIsExpanded, isFirst]);
-
-  const handleClick = useCallback(() => {
-    if (!isExpanded) {
-      sendAnalyticsEvent(AnalyticsEvents.TrailparkCardExpanded, { trailparkId: trailpark.id });
-    } else {
-      sendAnalyticsEvent(AnalyticsEvents.TrailparkCardCollapsed, { trailparkId: trailpark.id });
-    }
-    setIsExpanded(!isExpanded);
-  }, [trailpark.id, isExpanded]);
+export const TrailparkCard = ({
+  trailpark,
+  isInitiallyExpanded = false,
+}: {
+  trailpark: Trailpark;
+  isInitiallyExpanded?: boolean;
+}) => {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const [isExpanded, setIsExpanded] = useState(isInitiallyExpanded);
 
   // Real link for search engines and opening in a new tab, a plain click only toggles the card.
-  const handleLinkClick = (event: MouseEvent) => {
+  const handleClick = (event: MouseEvent) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) {
-      event.stopPropagation();
-    } else {
-      event.preventDefault();
+      return;
     }
+    event.preventDefault();
+    sendAnalyticsEvent(
+      isExpanded ? AnalyticsEvents.TrailparkCardCollapsed : AnalyticsEvents.TrailparkCardExpanded,
+      { trailparkId: trailpark.id }
+    );
+    setIsExpanded(!isExpanded);
   };
 
   const detailId = `detail-${trailpark.slug}`;
 
   return (
-    <div
-      style={{
-        backgroundColor: "#ffffff",
-        border:
-          isExpanded && trailparkSlug === trailpark.slug
-            ? "3px solid #f7b500"
-            : "0px solid #ffffff",
-        borderRadius: "6px",
-        boxShadow: "0 0 20px 0 rgba(29, 17, 86, 0.12)",
-      }}
-      aria-controls={detailId}
-      aria-expanded={isExpanded}
-      ref={ref}
-    >
-      <div className="trailparkHeader">
-        <div
-          style={{
-            display: "flex",
-            padding: "16px 16px 16px 16px ",
-            alignItems: "center",
-            cursor: "pointer",
-            justifyContent: "space-between",
-            alignContent: "center",
-          }}
-          onClick={handleClick}
-        >
-          <span>
-            <h2 className="h3" style={{ marginBottom: "0px" }}>
-              <a
-                href={getPagePath(locale, `oblast/${trailpark.slug}`)}
-                onClick={handleLinkClick}
-                style={{ color: "inherit", textDecoration: "none" }}
-              >
-                {trailpark.name}
-              </a>
-            </h2>
-          </span>
-
-          <div
-            className="detailDropdown"
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              alignItems: "center",
-            }}
-          >
-            <h6
-              style={{
-                fontSize: "smaller",
-                paddingRight: "0.6em",
-                marginBottom: "-0.2em",
-                width: "95px",
-                textAlign: "right",
-              }}
+    <article className="card">
+      {/* The link covers the whole header, see .cardLink::after. */}
+      <div className="cardHeader">
+        <div>
+          <h3 className="cardName">
+            <a
+              className="cardLink"
+              href={getPagePath(locale, `oblast/${trailpark.slug}`)}
+              onClick={handleClick}
+              aria-expanded={isExpanded}
+              aria-controls={detailId}
             >
-              {isExpanded ? t("trailpark.hideDetailsH6") : t("trailpark.showDetailsH6")}
-            </h6>
-
-            <div style={{ width: "10px" }}>
-              {isExpanded ? <ChevronUpIcon /> : <ChevronDownIcon />}
-            </div>
-          </div>
+              {trailpark.name}
+            </a>
+          </h3>
+          {!isExpanded && <p className="cardOperator">{trailpark.operator}</p>}
         </div>
+
+        {isExpanded ? (
+          <span className="arrowClose" aria-hidden="true">
+            <svg viewBox="0 0 104 40">
+              <path d="M102.5 3A1.5 1.5 0 0 0 101 1.5L19.17 1.5A1.5 1.5 0 0 0 18.05 2L2.89 19A1.5 1.5 0 0 0 2.89 21L18.05 38A1.5 1.5 0 0 0 19.17 38.5L101 38.5A1.5 1.5 0 0 0 102.5 37z" />
+            </svg>
+            <span>{t("trailpark.close")}</span>
+          </span>
+        ) : (
+          <span className="arrow" aria-hidden="true">
+            {trailpark.bankAccountNumber ? t("trailpark.donate") : t("trailpark.show")}
+          </span>
+        )}
       </div>
-      <Collapse in={isExpanded}>
-        <div id={detailId}>
-          <hr style={{ marginTop: "0px" }} />
 
-          <Container>
-            <Row>
-              <Col sm style={{ marginBottom: "0.5em" }}>
-                <h5 style={{ fontWeight: "bold", minWidth: "210px" }}>{t("trailpark.qrCodeH5")}</h5>
-
-                <div style={{ margin: "auto", maxWidth: "250px" }}>
-                  {trailpark.qrImage ? (
-                    <Image
-                      loading="lazy"
-                      width={600}
-                      height={600}
-                      src={trailpark.qrImage}
-                      alt={t("alt.qrCode", { name: trailpark.name })}
-                      thumbnail
-                    />
-                  ) : (
-                    "❌"
-                  )}
-                </div>
-              </Col>
-              {/* Twice as wide as the QR code column. */}
-              <Col sm style={{ flexGrow: 2, marginBottom: "0.5em" }}>
-                <div className="trailparkInfo">
-                  <div className="trailparkAccount">
-                    <div>
-                      <h5 style={{ fontWeight: "bold" }}>{t("trailpark.accountNumberH5")}</h5>
-                      <h6
-                        style={{
-                          fontSize: "large",
-                          color: "#000000",
-                          fontWeight: "bold",
-                        }}
-                      >
-                        {trailpark.bankAccountNumber || "❌"}
-                      </h6>
-                    </div>
-
-                    {trailpark.transparentBankAccountUrl && (
-                      <div style={{ marginTop: "12px" }}>
-                        <h6>
-                          <a
-                            href={trailpark.transparentBankAccountUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{ color: "#000000" }}
-                          >
-                            {t("trailpark.publicAccountH6")}
-                          </a>
-                        </h6>
-                      </div>
-                    )}
-
-                    {trailpark.variableSymbol && (
-                      <div style={{ marginTop: "12px" }}>
-                        <h5 style={{ fontWeight: "bold" }}>{t("trailpark.variableSymbolH5")}</h5>
-                        <h6 style={{ fontSize: "large", color: "#000000", fontWeight: "bold" }}>
-                          {trailpark.variableSymbol}
-                        </h6>
-                      </div>
-                    )}
-                  </div>
-
-                  <CopyLink id={trailpark.id} slug={trailpark.slug} />
-
-                  <Stack gap={3} className="trailparkOperator">
-                    <div>
-                      <h5 style={{ fontWeight: "bold" }}>{t("trailpark.operatorH5")}</h5>
-                      <h6 style={{ color: "#000000" }}>{trailpark.operator}</h6>
-                    </div>
-
-                    {trailpark.url && (
-                      <div>
-                        <h5 style={{ fontWeight: "bold" }}>Web:</h5>
-                        <h6 style={{}}>
-                          <a
-                            href={trailpark.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{ color: "#000000" }}
-                          >
-                            {trailpark.name}
-                            <span className="linkIcon" aria-hidden="true">
-                              🌐
-                            </span>
-                          </a>
-                        </h6>
-                      </div>
-                    )}
-                  </Stack>
-
-                  {trailpark.facebookPageUrl && (
-                    <div className="trailparkFacebook">
-                      <h5 style={{ fontWeight: "bold" }}>Facebook:</h5>
-                      <h6>
-                        <a
-                          href={trailpark.facebookPageUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: "#000000" }}
-                        >
-                          {t("trailpark.open")}
-                          <Image
-                            src={FacebookIcon}
-                            alt={t("alt.facebook", { name: trailpark.name })}
-                            className="linkIcon"
-                          />
-                        </a>
-                      </h6>
-                    </div>
-                  )}
-
-                  <span className="trailparkUpdated">
-                    {/* single text node, otherwise hydration of pre-rendered HTML fails */}
-                    {t("trailpark.lastUpdatedAt") + trailpark.checkedAt}
-                  </span>
-                </div>
-              </Col>
-            </Row>
-          </Container>
-        </div>
-      </Collapse>
-    </div>
+      {/* Stays in HTML also when closed, for search engines. */}
+      <div id={detailId} hidden={!isExpanded}>
+        <TrailparkDetail trailpark={trailpark} />
+      </div>
+    </article>
   );
 };

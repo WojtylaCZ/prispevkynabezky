@@ -1,108 +1,1070 @@
-* {
-  font-family: "Roboto";
-  color: #0a3383;
+/* Pages are pre-rendered by an old Chromium, which drops inline styles it does not know
+   (clamp, max, gap…). Keep all styles here, not in the style attribute. */
+
+:root {
+  --navy: #0a3383;
+  --orange: #f5a800;
+  --card: #e6f0fb;
+  --text: #14213d;
+  --muted: #3f4d6b;
+  --border: #b9c9e2;
+  --gutter: max(4vw, 16px);
+  --script: "Kaushan Script", cursive;
+
+  /* Signs pointing right or left, all corners have a radius of 3px. */
+  --sign-small: polygon(0 3px, 0.23px 1.85px, 0.88px 0.88px, 1.85px 0.23px, 3px 0, calc(100% - 18.34px) 0, calc(100% - 17.72px) 0.07px, calc(100% - 17.12px) 0.26px, calc(100% - 16.57px) 0.58px, calc(100% - 16.11px) 1px, calc(100% - 1.79px) calc(50% - 2px), calc(100% - 1.22px) calc(50% - 1.07px), calc(100% - 1.03px) 50%, calc(100% - 1.22px) calc(50% + 1.07px), calc(100% - 1.79px) calc(50% + 2px), calc(100% - 16.11px) calc(100% - 1px), calc(100% - 16.57px) calc(100% - 0.58px), calc(100% - 17.12px) calc(100% - 0.26px), calc(100% - 17.72px) calc(100% - 0.07px), calc(100% - 18.34px) 100%, 3px 100%, 1.85px calc(100% - 0.23px), 0.88px calc(100% - 0.88px), 0.23px calc(100% - 1.85px), 0 calc(100% - 3px));
+  --sign-large: polygon(0 3px, 0.23px 1.85px, 0.88px 0.88px, 1.85px 0.23px, 3px 0, calc(100% - 21.41px) 0, calc(100% - 20.75px) 0.07px, calc(100% - 20.13px) 0.28px, calc(100% - 19.57px) 0.62px, calc(100% - 19.1px) 1.08px, calc(100% - 1.6px) calc(50% - 1.92px), calc(100% - 1.08px) calc(50% - 1.02px), calc(100% - 0.91px) 50%, calc(100% - 1.08px) calc(50% + 1.02px), calc(100% - 1.6px) calc(50% + 1.92px), calc(100% - 19.1px) calc(100% - 1.08px), calc(100% - 19.57px) calc(100% - 0.62px), calc(100% - 20.13px) calc(100% - 0.28px), calc(100% - 20.75px) calc(100% - 0.07px), calc(100% - 21.41px) 100%, 3px 100%, 1.85px calc(100% - 0.23px), 0.88px calc(100% - 0.88px), 0.23px calc(100% - 1.85px), 0 calc(100% - 3px));
+  --plank-right: polygon(0 3px, 0.23px 1.85px, 0.88px 0.88px, 1.85px 0.23px, 3px 0, calc(100% - 19.46px) 0, calc(100% - 18.79px) 0.08px, calc(100% - 18.15px) 0.3px, calc(100% - 17.58px) 0.67px, calc(100% - 17.1px) 1.15px, calc(100% - 1.45px) calc(50% - 1.85px), calc(100% - 0.97px) calc(50% - 0.98px), calc(100% - 0.81px) 50%, calc(100% - 0.97px) calc(50% + 0.98px), calc(100% - 1.45px) calc(50% + 1.85px), calc(100% - 17.1px) calc(100% - 1.15px), calc(100% - 17.58px) calc(100% - 0.67px), calc(100% - 18.15px) calc(100% - 0.3px), calc(100% - 18.79px) calc(100% - 0.08px), calc(100% - 19.46px) 100%, 3px 100%, 1.85px calc(100% - 0.23px), 0.88px calc(100% - 0.88px), 0.23px calc(100% - 1.85px), 0 calc(100% - 3px));
+  --plank-left: polygon(100% calc(100% - 3px), calc(100% - 0.23px) calc(100% - 1.85px), calc(100% - 0.88px) calc(100% - 0.88px), calc(100% - 1.85px) calc(100% - 0.23px), calc(100% - 3px) 100%, 19.46px 100%, 18.79px calc(100% - 0.08px), 18.15px calc(100% - 0.3px), 17.58px calc(100% - 0.67px), 17.1px calc(100% - 1.15px), 1.45px calc(50% + 1.85px), 0.97px calc(50% + 0.98px), 0.81px 50%, 0.97px calc(50% - 0.98px), 1.45px calc(50% - 1.85px), 17.1px 1.15px, 17.58px 0.67px, 18.15px 0.3px, 18.79px 0.08px, 19.46px 0, calc(100% - 3px) 0, calc(100% - 1.85px) 0.23px, calc(100% - 0.88px) 0.88px, calc(100% - 0.23px) 1.85px, 100% 3px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif, "Kaushan Script";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: #f9fcff;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+  background: #ffffff;
 }
 
-.trailparkHeader:hover {
-  background-color: #f8f8f8;
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
 }
 
-.trailparkHeader:hover .detailDropdown {
-  text-decoration: underline;
+h1,
+h2,
+.heroTitle {
+  font-family: var(--script);
+  font-weight: 400;
 }
 
-/* Shared rows keep the copy link and Facebook headings on the same level. */
-.trailparkInfo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto 1fr;
-  grid-template-areas:
-    "account operator"
-    "copy facebook"
-    "updated updated";
-  gap: 16px 24px;
-  height: 100%;
+h1,
+.heroTitle {
+  font-size: clamp(34px, 4vw, 50px);
+  line-height: 1.12;
+  color: var(--navy);
+  text-wrap: balance;
 }
 
-.trailparkAccount {
-  grid-area: account;
+h2 {
+  margin-bottom: 14px;
+  font-size: clamp(36px, 3.6vw, 46px);
+  line-height: 1.2;
+  color: var(--orange);
 }
 
-.trailparkOperator {
-  grid-area: operator;
+a {
+  color: var(--navy);
 }
 
-.trailparkFacebook {
-  grid-area: facebook;
+img {
+  max-width: 100%;
 }
 
-.trailparkUpdated {
-  grid-area: updated;
-  align-self: end;
-  justify-self: end;
-  font-size: x-small;
-  color: grey;
+button {
+  font: inherit;
+  cursor: pointer;
 }
 
-.copyLink {
-  grid-area: copy;
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
 }
 
-.copyLinkButton {
+[hidden] {
+  display: none !important;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gutter {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.narrowOnly {
+  display: none;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Buttons and signs */
+
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-width: 105px;
-  min-height: 29px;
-  padding: 3px 8px;
-  font-size: 12px;
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--navy);
+  border: 0;
+  border-radius: 8px;
 }
 
-.copyLinkButton:hover {
-  background-color: #f8f8f8;
+.buttonLight {
+  padding: 0 20px;
+  font-size: 17px;
+  color: var(--navy);
+  background: #ffffff;
+}
+
+.arrow {
+  flex: none;
+  width: 104px;
+  padding: 9px 0 9px 15px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+  background: var(--orange);
+  clip-path: var(--sign-small);
+}
+
+.arrowClose {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 104px;
+  height: 40px;
+  padding-right: 15px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.arrowClose svg {
+  position: absolute;
+  inset: 0;
+  fill: #ffffff;
+  stroke: var(--orange);
+  stroke-width: 3;
+}
+
+.arrowClose span {
+  position: relative;
+}
+
+.arrowLink {
+  display: inline-block;
+  min-height: 48px;
+  padding: 11px 40px 11px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--navy);
+  text-decoration: none;
+  background: var(--orange);
+  clip-path: var(--sign-large);
+}
+
+.arrowLinkRow {
+  margin-top: 28px;
+}
+
+/* clip-path cuts the outline off, so signs show the focus inside. */
+.arrowLink:focus-visible,
+.plank:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Header bar */
+
+.headerBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.headerBar a:focus-visible,
+.headerBar button:focus-visible,
+.footer a:focus-visible {
+  outline-color: #ffffff;
+}
+
+.headerBarContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.headerBar a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand {
+  padding: 6px 0;
+  font-family: var(--script);
+  font-size: clamp(20px, 6.5vw, 25px);
+}
+
+.menu {
+  display: flex;
+  gap: 0 22px;
+  font-weight: 600;
+}
+
+.menu a {
+  padding: 10px 0;
+}
+
+.menu a:hover,
+.mobileMenu a:hover {
+  text-decoration: underline;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 0 0 10px;
+  font-weight: 600;
+  color: #ffffff;
+  background: none;
+  border: 0;
+}
+
+.menuButton .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.mobileMenu {
+  display: none;
+  flex-direction: column;
+  padding: 4px 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mobileMenu a {
+  padding: 11px 0;
+  border-top: 1px solid #3f5f9f;
+}
+
+/* Photo headers */
+
+.hero,
+.pageHeader,
+.regionSelect {
+  position: relative;
+}
+
+.headerPhoto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 0;
+}
+
+.pageHeader .headerPhoto {
+  object-position: 40% 35%;
+}
+
+.regionSelect .headerPhoto {
+  object-position: 40% 60%;
+}
+
+.headerPhotoGray {
+  filter: grayscale(1);
+}
+
+.skier {
+  display: block;
+  width: clamp(170px, 19vw, 250px);
+  height: auto;
+}
+
+.heroContent {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 56px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.heroText {
+  flex: 1 1 320px;
+  padding: 40px 0;
+  font-size: 18px;
+}
+
+.heroText .skier {
+  margin-bottom: 14px;
+}
+
+.heroText p:not(.heroTitle) {
+  margin-top: 10px;
+}
+
+.heroText .heroPillsTitle.heroPillsTitle {
+  margin: 18px 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.pageHeaderContent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px 40px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 0;
+  font-size: 18px;
+}
+
+.pageHeaderContent .skier {
+  flex: none;
+}
+
+.pageHeaderContent p {
+  margin-top: 8px;
+}
+
+.pageHeaderContent .arrowLink {
+  margin-top: 22px;
+}
+
+/* Regions */
+
+.signpost {
+  position: relative;
+  flex: 1 1 380px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 0;
+  margin-top: 48px;
+  padding: 18px 0 64px;
+}
+
+.signpost::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  margin-left: -10px;
+  background: linear-gradient(90deg, #a8703f 0 60%, #7f5029 60%);
+  border-radius: 10px 10px 0 0;
+}
+
+.plank {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--navy);
+  text-decoration: none;
+  background: var(--orange);
+}
+
+.plank:nth-child(odd) {
+  padding: 0 10px 0 28px;
+  clip-path: var(--plank-left);
+}
+
+.plank:nth-child(even) {
+  margin-top: 20px;
+  padding: 0 28px 0 14px;
+  clip-path: var(--plank-right);
+}
+
+.plank[aria-current] {
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.plank:hover,
+.plank:focus-visible {
+  color: var(--navy);
+  background: #ffffff;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--navy);
+  text-decoration: none;
+  background: #ffffff;
+  border: 1.5px solid var(--navy);
+  border-radius: 22px;
+}
+
+.pill[aria-current] {
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.regionSelectContent {
+  position: relative;
+  padding: 12px 0;
+}
+
+.regionSelectButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  font-weight: 700;
+  color: var(--navy);
+  background: #ffffff;
+  border: 1.5px solid var(--navy);
+  border-radius: 23px;
+}
+
+.regionSelect .pills {
+  padding-top: 12px;
+}
+
+.chevron {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--orange);
+}
+
+[aria-expanded="true"] > .chevron {
+  transform: rotate(180deg);
+}
+
+/* Content */
+
+.content {
+  box-sizing: content-box;
+  max-width: 920px;
+  margin: 0 auto;
+  padding-top: 44px;
+  padding-bottom: 72px;
+}
+
+/* Every region has its own top margin. */
+.contentHome {
+  padding-top: 0;
+}
+
+/* The sticky header bar must not cover the target of an anchor. */
+.contentHome,
+.region {
+  scroll-margin-top: 66px;
+}
+
+.region {
+  padding-top: 40px;
+}
+
+.showAll {
+  margin-top: 32px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.lead {
+  max-width: 42em;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+/* Locality card */
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+}
+
+.cardHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 84px;
+  padding: 14px 33px 14px 18px;
+}
+
+.cardName {
+  font-size: 21px;
+  line-height: 1.22;
+}
+
+.cardLink {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+/* Lies above the arrow, otherwise clicking the arrow would do nothing. */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.cardLink:focus-visible::after {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.cardHeader:hover .cardLink {
+  text-decoration: underline;
+}
+
+.cardOperator {
+  margin-top: 3px;
+  font-size: 16px;
+  line-height: 1.22;
+  color: var(--muted);
+}
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 6px 33px 22px 18px;
+}
+
+.cardStandalone .detail {
+  padding: clamp(18px, 2.4vw, 28px);
+  padding-right: 43px;
+}
+
+.detail dt,
+.detailLabel {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.detailQr {
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  margin-right: 8px;
+}
+
+/* The image already contains a narrow white margin. */
+.detailQr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  padding: 11px;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+.detailNote {
+  margin-top: auto;
+  padding: 10px 0 0 15px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.detailAccount {
+  flex: 0 1 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detailNumber {
+  display: block;
+  padding-left: 3px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.detailValue {
+  display: block;
+  margin-top: 2px;
+  padding-left: 3px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.copyButton {
+  margin-top: 8px;
+}
+
+.detailLinks {
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.detailLinks dl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detailLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 44px;
+  padding-left: 3px;
+}
+
+.detailChecked {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 15px;
+  text-align: right;
+  color: var(--muted);
+}
+
+.copyLink {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 15px;
+  text-align: left;
+  color: var(--muted);
+  background: #ffffff;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
 }
 
 .copyLinkUrl {
+  flex: 1 1 0;
+  align-self: center;
+  min-width: 0;
+  padding: 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copyLinkIcon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.copyLinkFallback {
   margin-top: 8px;
-  font-size: small;
+  font-size: 15px;
   overflow-wrap: anywhere;
   user-select: all;
 }
 
-/* Same breakpoint as <Col sm>, below it everything is stacked in the DOM order. */
-@media (max-width: 575.98px) {
-  .trailparkInfo {
-    display: flex;
-    flex-direction: column;
+/* Locality page */
+
+.trailparkTitle {
+  margin-bottom: 18px;
+  font-size: clamp(36px, 4.4vw, 54px);
+  line-height: 1.15;
+}
+
+.others {
+  margin-top: 52px;
+}
+
+.arrowLinkRow + .banner {
+  margin-top: 52px;
+}
+
+/* Shirts */
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-top: 34px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+
+.banner img {
+  flex: 1 1 270px;
+  width: 270px;
+  height: auto;
+  min-height: 170px;
+  max-height: 220px;
+  object-fit: cover;
+  object-position: 45% 60%;
+}
+
+.bannerText {
+  flex: 3 1 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 24px;
+}
+
+.bannerTitle {
+  margin-bottom: 6px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bannerLink {
+  margin-top: 4px;
+  padding: 10px 0;
+  font-weight: 700;
+}
+
+/* Homepage */
+
+.mapy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+  margin-top: 64px;
+  font-size: 18px;
+}
+
+.mapy > div {
+  flex: 1 1 280px;
+}
+
+.mapy > a {
+  flex: 1 1 380px;
+}
+
+.mapy img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+
+.howTo {
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background: var(--orange);
+}
+
+.howToContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px 48px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.howTo h2 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+/* How to donate */
+
+.tips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 30px 48px;
+  margin-top: 40px;
+}
+
+.tips h3 {
+  margin-bottom: 6px;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.tips + .arrowLinkRow {
+  margin-top: 36px;
+}
+
+.support {
+  margin-top: 60px;
+}
+
+.support .banner {
+  margin-top: 0;
+}
+
+/* About */
+
+.aboutMotto {
+  margin-bottom: 18px;
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--navy);
+  text-wrap: pretty;
+}
+
+.about > .banner {
+  margin-top: 40px;
+}
+
+.about > section {
+  margin-top: 48px;
+}
+
+.about > section + section {
+  margin-top: 56px;
+}
+
+.press {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pressLink {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  padding: 16px 28px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Background of the logo */
+.pressLinkBlue {
+  background: #d8f0f9;
+}
+
+.pressLink img {
+  width: auto;
+  height: auto;
+  max-height: 80px;
+}
+
+/* Footer */
+
+.footer {
+  padding-top: 48px;
+  padding-bottom: 48px;
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.footerContent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 64px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.footerShirts {
+  flex: 1 1 420px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+}
+
+.footerShirts img {
+  flex: 0 1 190px;
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  object-position: 42% 50%;
+  border-radius: 12px;
+}
+
+.footerShirts > div {
+  flex: 1 1 230px;
+}
+
+.footerShirts .button {
+  min-height: 46px;
+  margin-top: 14px;
+}
+
+.footerShirtsTitle {
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.footerText {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footerText a {
+  color: #ffffff;
+}
+
+@media (max-width: 820px) {
+  .narrowOnly {
+    display: block;
   }
 
-  .trailparkUpdated {
-    align-self: flex-end;
+  .wideOnly {
+    display: none;
   }
 
-  .copyLinkButton {
-    width: 100%;
+  .heroText {
+    padding: 28px 0 32px;
+    text-align: center;
+  }
+
+  .skier {
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
-/* inline-block keeps the underline of the link off the icon */
-.linkIcon {
-  display: inline-block;
-  width: 18px;
-  margin-left: 6px;
-  vertical-align: text-bottom;
+@media (max-width: 620px) {
+  .menu {
+    display: none;
+  }
+
+  .menuButton,
+  .mobileMenu {
+    display: flex;
+  }
+
+  .content {
+    padding-top: 28px;
+  }
+
+  .pageHeaderContent {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cardHeader {
+    padding-right: 14px;
+  }
+
+  .detail {
+    padding-right: 18px;
+  }
+
+  .cardStandalone .detail {
+    padding: 18px;
+  }
+
+  .detailQr,
+  .detailAccount {
+    flex: 1 1 100%;
+    margin-right: 0;
+  }
+
+  .detailQr {
+    align-items: center;
+  }
+
+  .detailLabel {
+    align-self: stretch;
+  }
+
+  .detailQr img {
+    width: 240px;
+  }
+
+  .detailNote {
+    padding-left: 0;
+  }
+
+  .copyButton {
+    width: 100%;
+  }
 }
