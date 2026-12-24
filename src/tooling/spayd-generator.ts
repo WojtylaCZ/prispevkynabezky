@@ -1,3 +1,5 @@
+import type { Trailpark } from "../app/trailpark";
+
 // Short Payment Descriptor
 // https://en.wikipedia.org/wiki/Short_Payment_Descriptor
 // https://qr-platba.cz/pro-vyvojare/specifikace-formatu/
@@ -70,4 +72,23 @@ export const getSpaydString = (qrRules: any) => {
   });
 
   return `SPD*1.0*${keyValues.join("*")}`;
+};
+
+export const qrCodeOptions = { margin: 1, width: 600, errorCorrectionLevel: "M" } as const;
+
+/** Content of the QR code, null for a trailpark without a bank account. */
+export const getTrailparkSpayd = ({
+  bankAccountNumber,
+  variableSymbol,
+}: Pick<Trailpark, "bankAccountNumber" | "variableSymbol">) => {
+  if (!bankAccountNumber) return null;
+  const [accountNumber, bankCode] = bankAccountNumber.split("/");
+
+  return getSpaydString({
+    iban: getIban(accountNumber, bankCode),
+    amount: 100,
+    currency: "CZK",
+    message: "Pres www.prispevkynabezky.cz prispevek na upravu trati.",
+    ...(variableSymbol && { variableSymbol }),
+  });
 };

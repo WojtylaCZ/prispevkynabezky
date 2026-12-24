@@ -7,24 +7,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 yarn start        # Dev server (opens in Brave browser)
 yarn build        # Production build (post-build pre-renders pages, see Deployment)
-yarn test         # Run tests
+yarn test         # Run tests (incl. a check that every QR code matches the account in data-new.ts)
 yarn deploy       # Build + deploy to GitHub Pages (prispevkynabezky.cz)
 
 yarn qr:generate  # Regenerate QR code PNGs from data-new.ts
-yarn qr:validate  # Validate existing QR codes
 ```
 
 ## Architecture
 
 This is a Create React App (TypeScript) site for [PrispevkyNaBezky.cz](https://prispevkynabezky.cz) — a Czech directory of cross-country ski trail operators with bank account/QR payment info so visitors can donate to trail maintenance.
 
-**Routing:** `/:locale?` and `/:locale?/oblast/:trailparkSlug` both render `<Main>`. Locale is detected from the URL path (`cs` or `en`). Invalid locales/slugs redirect to `/`.
+**Routing:** `/:locale?` renders `<Main>` (all regions; the URL hash, e.g. `/#krkonose`, shows only one of them), `/:locale?/oblast/:trailparkSlug` renders `<TrailparkPage>`. Locale is detected from the URL path (`cs` or `en`). Invalid locales/slugs redirect to `/`.
 
 **Data flow:**
-- `src/assets/data/data-new.ts` is the **active** data source — an array of `District` objects, each containing `Trailpark[]`
-- `src/assets/data/data.ts` is the **old/unused** data source (kept for reference)
+- `src/assets/data/data-new.ts` is the data source — an array of `District` objects, each containing `Trailpark[]`
 - `Trailpark` type is defined in `src/app/trailpark.tsx` and includes: id, name, slug, bankAccountNumber, variableSymbol, transparentBankAccountUrl, url, facebookPageUrl, operator, checkedAt, qrImage
 - QR PNG images live in `src/assets/data/qr-codes-new/` and are named `Id{id}_{accountNumber}_{bankCode}.png`
+
+**Styles:** Everything is in `src/index.css`, without a UI library. Do not use the `style` attribute: react-snap pre-renders pages in an old Chromium, which drops inline styles it does not know (`clamp`, `max`, `gap`…).
 
 **i18n:** Czech (`cs`) and English (`en`) via i18next. Translations in `src/assets/locales/{cs,en}/translation.json`. Language detection reads from URL path.
 
@@ -39,3 +39,4 @@ This is a Create React App (TypeScript) site for [PrispevkyNaBezky.cz](https://p
 3. Copy the printed import into `data-new.ts`
 4. Set `qrImage` field to the imported constant
 5. Update `checkedAt` to today's date
+6. Run `yarn test`
