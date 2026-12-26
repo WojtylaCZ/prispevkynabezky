@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { AnalyticsEvents, sendAnalyticsEvent } from "./analytics";
 import { supportedLocales } from "./i18n";
 import { MenuIcon } from "./icons";

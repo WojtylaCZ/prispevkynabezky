@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { fallbackLocale, supportedLocales } from "./i18n";
 
 /** The URL is the only source of the current locale; a missing or unknown one means Czech. */

@@ -9,8 +9,8 @@ export default defineConfig({
     assetsDir: "static",
     // Images stay separate files, so that pages are small and images can be cached.
     assetsInlineLimit: 0,
-    // react-snap pre-renders pages in Chromium 78, newer syntax would break it.
-    target: ["chrome78", "safari13", "firefox78"],
+    // Older iPhones and computers have to be able to show the page and a QR code.
+    target: ["safari13", "firefox78"],
   },
   test: {
     environment: "jsdom",

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { supportedLocales } from "./i18n";
 
 /** Redirects unknown addresses to the homepage. */

@@ -3,18 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "homepage": "https://prispevkynabezky.cz",
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
     "bootstrap": "^5.3.2",
     "gh-pages": "^6.1.1",
-    "i18next": "^23.7.20",
-    "i18next-browser-languagedetector": "^7.2.0",
+    "i18next": "^27.2.17",
     "i18next-http-backend": "^2.4.2",
     "react": "^19.3.1",
     "react-bootstrap": "^2.10.0",
     "react-dom": "^19.3.1",
     "react-ga4": "^2.1.0",
-    "react-i18next": "^14.0.1",
-    "react-router-dom": "6.21.3"
+    "react-i18next": "^18.0.5",
+    "react-router": "^8.5.5"
   },
   "scripts": {
     "start": "env BROWSER='brave' vite --open",
@@ -23,11 +25,8 @@
     "lint": "tsc && eslint src",
     "predeploy": "yarn build",
     "deploy": "gh-pages -d build",
-    "postbuild": "ts-node src/tooling/prerender.ts",
+    "postbuild": "node src/tooling/prerender.mts",
     "qr:generate": "ts-node src/tooling/qrcode-generator.ts"
-  },
-  "reactSnap": {
-    "skipThirdPartyRequests": true
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
@@ -35,7 +34,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.5.2",
-    "@types/node": "^22.0.0",
+    "@types/node": "^24.0.0",
     "@types/qrcode": "^1.5.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
@@ -47,7 +46,6 @@
     "qrcode": "^1.5.3",
     "qrcode-reader": "^1.0.4",
     "qrcode.react": "^3.1.0",
-    "react-snap": "^1.23.0",
     "ts-node": "^10.9.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",

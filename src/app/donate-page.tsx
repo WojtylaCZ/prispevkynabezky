@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { FooterBar } from "./footer-bar";
 import { HeaderBar } from "./header-bar";
 import { PageHeader } from "./page-header";
-import { getPagePath, usePageMeta } from "./page-meta";
+import { getPagePath, PageMeta } from "./page-meta";
 import { regions } from "./regions";
 import { ShirtBanner } from "./shirt-banner";
 import { TrailparkDetail } from "./trailpark";
@@ -18,11 +18,11 @@ export const DonatePage = () => {
   const { t } = useTranslation();
   const locale = useLocale();
 
-  usePageMeta("jak-prispet", t("meta.donateTitle"));
   useValidPage();
 
   return (
     <>
+      <PageMeta path="jak-prispet" title={t("meta.donateTitle")} />
       <HeaderBar />
       <main>
         <PageHeader title={t("titles.donate")}>

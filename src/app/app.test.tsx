@@ -1,19 +1,22 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router-dom";
+import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import ReactGA from "react-ga4";
+import { I18nextProvider } from "react-i18next";
 import cs from "../assets/locales/cs/translation.json";
 import en from "../assets/locales/en/translation.json";
-import { routes } from "./app-router";
-import i18n from "./i18n";
+import { ErrorBoundary } from "./error-boundary";
+import { i18nByLocale } from "./i18n";
 import { regions } from "./regions";
+import { AppRoutes } from "./routes";
 
 vi.mock("react-ga4");
 
 const trailparks = regions.flatMap((region) => region.trailparks);
 
 const renderPage = async (url: string) => {
-  await i18n.changeLanguage(url.startsWith("/en/") ? "en" : "cs");
-  const router = createMemoryRouter(routes, { initialEntries: [url] });
+  const router = createMemoryRouter([{ path: "*", element: <AppRoutes /> }], {
+    initialEntries: [url],
+  });
   render(<RouterProvider router={router} />);
   return { router };
 };
@@ -190,6 +193,45 @@ test.each([
   await renderPage(url);
 
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(heading);
+});
+
+test("page has tags for search engines and sharing", async () => {
+  await renderPage("/en/oblast/korenov/");
+  const getTag = (selector: string) => {
+    const tags = document.head.querySelectorAll(selector);
+    expect(tags).toHaveLength(1);
+    return tags[0].getAttribute("content") ?? tags[0].getAttribute("href");
+  };
+  const csUrl = "https://prispevkynabezky.cz/oblast/korenov/";
+  const enUrl = "https://prispevkynabezky.cz/en/oblast/korenov/";
+
+  expect(document.documentElement.lang).toBe("en");
+  expect(getTag('link[rel="canonical"]')).toBe(enUrl);
+  expect(getTag('link[hreflang="cs"]')).toBe(csUrl);
+  expect(getTag('link[hreflang="en"]')).toBe(enUrl);
+  expect(getTag('link[hreflang="x-default"]')).toBe(csUrl);
+  expect(getTag('meta[property="og:url"]')).toBe(enUrl);
+  expect(getTag('meta[property="og:title"]')).toBe(document.title);
+  expect(getTag('meta[name="description"]')).toContain("123-4434000217/0100");
+  expect(getTag('meta[property="og:description"]')).toContain("123-4434000217/0100");
+});
+
+test("crash of a page shows the error page", () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const Crash = () => {
+    throw new Error("crash");
+  };
+  render(
+    <MemoryRouter>
+      <I18nextProvider i18n={i18nByLocale.cs}>
+        <ErrorBoundary>
+          <Crash />
+        </ErrorBoundary>
+      </I18nextProvider>
+    </MemoryRouter>
+  );
+
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(cs.titles.error);
 });
 
 test("both languages have the same texts", () => {

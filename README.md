@@ -4,7 +4,7 @@ Simple FE app.
 
 ## Deploy to web (GH pages)
 
-It also create a snapshot with react-snap to pre-render a web app into static HTML for SEO.
+Pages are pre-rendered into static HTML for SEO. Node 24 is required (`nvm use`).
 
 `yarn deploy`
 

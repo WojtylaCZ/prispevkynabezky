@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import Mapycz from "../assets/img/example-mapycz.webp";
 import { ExternalLink } from "./external-link";
 import { FooterBar } from "./footer-bar";
 import { HeaderBar } from "./header-bar";
 import { Hero } from "./hero";
-import { getPagePath, usePageMeta } from "./page-meta";
+import { getPagePath, PageMeta } from "./page-meta";
 import { regions } from "./regions";
 import { ShirtBanner } from "./shirt-banner";
 import { TrailparkCard } from "./trailpark";
@@ -39,13 +39,13 @@ export const Main = () => {
   const selectedId = useSelectedRegionId();
   const mapyUrl = locale === "en" ? "https://mapy.com/en" : "https://mapy.cz/s/bukabaruru";
 
-  usePageMeta("", t("meta.title"));
   useValidPage();
 
   const bannerRegionId = selectedId || regions[0].id;
 
   return (
     <>
+      <PageMeta path="" title={t("meta.title")} />
       <HeaderBar />
       <main>
         <Hero currentRegionId={selectedId} isHomepage />

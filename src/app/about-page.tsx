@@ -5,18 +5,18 @@ import { ExternalLink } from "./external-link";
 import { authorUrl, FooterBar } from "./footer-bar";
 import { HeaderBar } from "./header-bar";
 import { PageHeader } from "./page-header";
-import { usePageMeta } from "./page-meta";
+import { PageMeta } from "./page-meta";
 import { ShirtBanner } from "./shirt-banner";
 import { useValidPage } from "./use-valid-page";
 
 export const AboutPage = () => {
   const { t } = useTranslation();
 
-  usePageMeta("o-webu", `${t("titles.about")} | PříspěvkyNaBěžky.cz`);
   useValidPage();
 
   return (
     <>
+      <PageMeta path="o-webu" title={`${t("titles.about")} | PříspěvkyNaBěžky.cz`} />
       <HeaderBar />
       <main>
         <PageHeader title={t("titles.about")}>

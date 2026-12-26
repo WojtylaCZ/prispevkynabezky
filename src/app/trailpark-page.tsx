@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { FooterBar } from "./footer-bar";
 import { HeaderBar } from "./header-bar";
 import { HeaderPhoto } from "./header-photo";
 import { Hero } from "./hero";
 import { ChevronIcon } from "./icons";
-import { getPagePath, usePageMeta } from "./page-meta";
+import { getPagePath, PageMeta } from "./page-meta";
 import { RegionPills } from "./region-nav";
 import { Region, regions } from "./regions";
 import { ShirtBanner } from "./shirt-banner";
@@ -43,20 +43,22 @@ const TrailparkContent = ({ trailpark, region }: { trailpark: Trailpark; region:
   const { t } = useTranslation();
   const locale = useLocale();
 
-  usePageMeta(
-    `oblast/${trailpark.slug}`,
-    t("meta.trailparkTitle", { name: trailpark.name }),
-    t(trailpark.bankAccountNumber ? "meta.trailparkDescription" : "meta.trailparkNoAccount", {
-      name: trailpark.name,
-      operator: trailpark.operator,
-      account: trailpark.bankAccountNumber,
-    })
-  );
-
   const others = region.trailparks.filter(({ slug }) => slug !== trailpark.slug);
 
   return (
     <>
+      <PageMeta
+        path={`oblast/${trailpark.slug}`}
+        title={t("meta.trailparkTitle", { name: trailpark.name })}
+        description={t(
+          trailpark.bankAccountNumber ? "meta.trailparkDescription" : "meta.trailparkNoAccount",
+          {
+            name: trailpark.name,
+            operator: trailpark.operator,
+            account: trailpark.bankAccountNumber,
+          }
+        )}
+      />
       <HeaderBar />
       <main>
         <Hero currentRegionId={region.id} />

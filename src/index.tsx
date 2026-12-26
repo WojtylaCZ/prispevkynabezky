@@ -1,26 +1,25 @@
-import React from "react";
-
+import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
 
 import "./index.css";
-import "./app/i18n";
-import { AppRouter } from "./app/app-router";
-
 import { initAnalytics } from "./app/analytics";
+import { AppRoutes } from "./app/routes";
 
 initAnalytics();
 
-const index = (
-  <React.StrictMode>
-    <AppRouter />
-  </React.StrictMode>
+const app = (
+  <StrictMode>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  </StrictMode>
 );
 
-const container = document.getElementById("app") as HTMLElement;
+const container = document.getElementById("app")!;
 
 if (container.hasChildNodes()) {
-  hydrateRoot(container, index);
+  hydrateRoot(container, app);
 } else {
-  const root = createRoot(container!);
-  root.render(index);
+  createRoot(container).render(app);
 }
