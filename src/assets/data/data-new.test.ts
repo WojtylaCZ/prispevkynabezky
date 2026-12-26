@@ -1,4 +1,4 @@
-/** @jest-environment node */
+/** @vitest-environment node */
 import fs from "fs";
 import path from "path";
 import Jimp from "jimp";
@@ -38,8 +38,7 @@ test("slugs, accounts and dates have the right format", () => {
 });
 
 test("every account has a QR code and there are no unused ones", () => {
-  // Jest replaces an imported image with its file name.
-  const used = trailparks.flatMap(({ qrImage }) => qrImage ?? []);
+  const used = trailparks.flatMap(({ qrImage }) => (qrImage ? path.basename(qrImage) : []));
 
   expect(used).toHaveLength(withAccount.length);
   expect([...used].sort()).toEqual(fs.readdirSync(qrDir).sort());
@@ -51,7 +50,7 @@ test.each(withAccount.map((trailpark) => [trailpark.name, trailpark] as const))(
   async (_, trailpark) => {
     const { modules } = QRCode.create(getTrailparkSpayd(trailpark)!, qrCodeOptions);
 
-    const squares = await readSquares(trailpark.qrImage!, modules.size);
+    const squares = await readSquares(path.basename(trailpark.qrImage!), modules.size);
     expect(squares.join("")).toBe(Array.from(modules.data).join(""));
   }
 );

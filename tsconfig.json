@@ -1,32 +1,29 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es2022",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
+    "types": ["node", "vite/client", "vitest/globals"],
     "skipLibCheck": true,
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx"
   },
-  "include": ["src"],
+  "include": ["src", "vite.config.mts"],
   "ts-node": {
     "transpileOnly": true,
     "compilerOptions": {
-      "target": "es6",
+      "target": "es2022",
       "module": "commonjs",
-      "esModuleInterop": true,
-      "skipLibCheck": true,
-      "moduleResolution": "node",
-      "allowJs": true,
-      "resolveJsonModule": true
+      "moduleResolution": "node10",
+      "ignoreDeprecations": "6.0",
+      "rootDir": "."
     }
   }
 }

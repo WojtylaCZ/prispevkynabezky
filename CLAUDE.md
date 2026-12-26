@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 yarn start        # Dev server (opens in Brave browser)
 yarn build        # Production build (post-build pre-renders pages, see Deployment)
 yarn test         # Run tests (incl. a check that every QR code matches the account in data-new.ts)
+yarn lint         # TypeScript + ESLint
 yarn deploy       # Build + deploy to GitHub Pages (prispevkynabezky.cz)
 
 yarn qr:generate  # Regenerate QR code PNGs from data-new.ts
@@ -15,7 +16,7 @@ yarn qr:generate  # Regenerate QR code PNGs from data-new.ts
 
 ## Architecture
 
-This is a Create React App (TypeScript) site for [PrispevkyNaBezky.cz](https://prispevkynabezky.cz) — a Czech directory of cross-country ski trail operators with bank account/QR payment info so visitors can donate to trail maintenance.
+This is a React 19 + TypeScript site built with Vite (`vite.config.mts`) for [PrispevkyNaBezky.cz](https://prispevkynabezky.cz) — a Czech directory of cross-country ski trail operators with bank account/QR payment info so visitors can donate to trail maintenance.
 
 **Routing:** `/:locale?` renders `<Main>` (all regions; the URL hash, e.g. `/#krkonose`, shows only one of them), `/:locale?/oblast/:trailparkSlug` renders `<TrailparkPage>`. Locale is detected from the URL path (`cs` or `en`). Invalid locales/slugs redirect to `/`.
 
@@ -30,7 +31,7 @@ This is a Create React App (TypeScript) site for [PrispevkyNaBezky.cz](https://p
 
 **QR codes:** Generated using the SPAYD payment standard (`src/tooling/spayd-generator.ts`). Running `yarn qr:generate` regenerates all QR PNGs from the data in `data-new.ts` and prints import statements to copy into the data file. Each QR encodes: IBAN (derived from CZ bank account + code), amount 100 CZK, and optional variable symbol.
 
-**Deployment:** `yarn deploy` uses `gh-pages`. After every `yarn build`, `src/tooling/prerender.ts` runs `react-snap` and pre-renders all pages incl. `/oblast/<slug>/` and `/en/oblast/<slug>/` (slugs come from `data-new.ts`), writes `sitemap.xml` and replaces `404.html` with the empty app shell. Page title, description, canonical and hreflang are set by `usePageMeta` (`src/app/page-meta.ts`). The first client render must match the pre-rendered HTML, otherwise React re-renders the whole page.
+**Deployment:** `yarn deploy` uses `gh-pages`. After every `yarn build`, `src/tooling/prerender.ts` runs `react-snap` and pre-renders all pages incl. `/oblast/<slug>/` and `/en/oblast/<slug>/` (slugs come from `data-new.ts`), writes `sitemap.xml` and replaces `404.html` with the empty app shell. Page title, description, canonical and hreflang are set by `usePageMeta` (`src/app/page-meta.ts`). The first client render must match the pre-rendered HTML, otherwise React re-renders the whole page. The pre-rendering browser is Chromium 78, so `build.target` in `vite.config.mts` must include `chrome78` as long as react-snap is used.
 
 ## Adding a new trailpark
 

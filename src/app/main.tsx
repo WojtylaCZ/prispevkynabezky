@@ -19,6 +19,7 @@ const useSelectedRegionId = () => {
   const [selectedId, setSelectedId] = useState<string>();
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- must not happen in the first render
     setSelectedId(regions.find(({ id }) => `#${id}` === hash)?.id);
   }, [hash]);
 

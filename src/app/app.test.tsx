@@ -1,12 +1,13 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
+import ReactGA from "react-ga4";
 import cs from "../assets/locales/cs/translation.json";
 import en from "../assets/locales/en/translation.json";
 import { routes } from "./app-router";
 import i18n from "./i18n";
 import { regions } from "./regions";
 
-jest.mock("react-ga4");
+vi.mock("react-ga4");
 
 const trailparks = regions.flatMap((region) => region.trailparks);
 
@@ -14,10 +15,11 @@ const renderPage = async (url: string) => {
   await i18n.changeLanguage(url.startsWith("/en/") ? "en" : "cs");
   const router = createMemoryRouter(routes, { initialEntries: [url] });
   render(<RouterProvider router={router} />);
+  return { router };
 };
 
 beforeEach(() => {
-  Element.prototype.scrollIntoView = jest.fn();
+  Element.prototype.scrollIntoView = vi.fn();
 });
 
 test("homepage links to all localities", async () => {
@@ -47,8 +49,114 @@ test("card opens and closes", async () => {
   expect(queryQrCode()).not.toBeInTheDocument();
 });
 
+test("Ctrl/Cmd + click on a card leaves the link to the browser", async () => {
+  await renderPage("/");
+  const card = screen.getByRole("link", { name: "Harrachov" });
+  // jsdom cannot open a page, so it must not get the click.
+  const stopNavigation = vi.fn((event: Event) => event.preventDefault());
+  window.addEventListener("click", stopNavigation, { once: true });
+  fireEvent.click(card, { metaKey: true });
+
+  expect(stopNavigation).toHaveBeenCalled();
+  expect(card).toHaveAttribute("aria-expanded", "false");
+});
+
+test("the first card is open and only accounts say Donate", async () => {
+  await renderPage("/");
+
+  expect(screen.getAllByRole("link", { expanded: true })).toHaveLength(1);
+  expect(screen.getAllByText("Přispět")).toHaveLength(
+    trailparks.filter(({ bankAccountNumber }) => bankAccountNumber).length - 1
+  );
+  expect(screen.getAllByText("Zobrazit")).toHaveLength(
+    trailparks.filter(({ bankAccountNumber }) => !bankAccountNumber).length
+  );
+});
+
+test("region changes with the URL and can be cancelled", async () => {
+  const { router } = await renderPage("/#krkonose");
+  const showAll = screen.getByRole("link", { name: "Zobrazit všechny lokality" });
+  expect(showAll).toHaveAttribute("href", "/#oblasti");
+
+  // The router needs Request for navigation, jsdom does not have it.
+  Object.assign(globalThis, { Request: globalThis.Request ?? class {} });
+  await act(() => router.navigate("/#sumava"));
+  expect(screen.getByRole("heading", { name: "Šumava" })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Krkonoše" })).not.toBeInTheDocument();
+
+  await act(() => router.navigate("/#oblasti"));
+  expect(screen.getByRole("heading", { name: "Krkonoše" })).toBeInTheDocument();
+});
+
+test.each(["/oblast/neexistuje/", "/en/oblast/neexistuje/", "/xx/"])(
+  "unknown address %s redirects to the homepage",
+  async (url) => {
+    Object.assign(globalThis, { Request: globalThis.Request ?? class {} });
+    const { router } = await renderPage(url);
+
+    await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(cs.titles.mainH1);
+  }
+);
+
+test.each([
+  ["/", "English", "/en/"],
+  ["/en/", "Česky", "/"],
+  ["/oblast/korenov/", "English", "/en/oblast/korenov/"],
+  ["/en/o-webu/", "Česky", "/o-webu/"],
+  ["/nic/tu/neni/", "English", "/en/"],
+])("page %s links to its other language", async (url, name, href) => {
+  await renderPage(url);
+
+  expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+});
+
+test("mobile menu opens and closes", async () => {
+  await renderPage("/");
+  const button = screen.getByRole("button", { name: "Menu" });
+  expect(screen.getAllByRole("navigation", { name: "Hlavní menu" })).toHaveLength(1);
+
+  fireEvent.click(button);
+  const [, mobileMenu] = screen.getAllByRole("navigation", { name: "Hlavní menu" });
+  expect(within(mobileMenu).getAllByRole("link")).toHaveLength(4);
+
+  fireEvent.click(button);
+  expect(screen.getAllByRole("navigation", { name: "Hlavní menu" })).toHaveLength(1);
+});
+
+test("other regions unfold on the locality page", async () => {
+  await renderPage("/oblast/spindleruvmlyn/");
+  expect(screen.getAllByRole("navigation", { name: "Pohoří" })).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole("button", { name: /^Krkonoše/ }));
+
+  expect(screen.getAllByRole("navigation", { name: "Pohoří" })).toHaveLength(2);
+});
+
+test("link to the locality is copied and measured", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  Object.assign(navigator, { clipboard: { writeText } });
+  await renderPage("/en/oblast/korenov/");
+
+  fireEvent.click(screen.getAllByRole("button", { name: "Copy link" })[0]);
+
+  await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Link copied"));
+  expect(writeText).toHaveBeenCalledWith("https://prispevkynabezky.cz/en/oblast/korenov/");
+  expect(ReactGA.event).toHaveBeenCalledWith("TrailparkCopyLinkClicked", { trailparkId: 12 });
+});
+
+test("opening and closing a card is measured", async () => {
+  await renderPage("/");
+  const card = screen.getByRole("link", { name: "Kořenov, Paseky nad Jizerou" });
+
+  fireEvent.click(card);
+  expect(ReactGA.event).toHaveBeenLastCalledWith("TrailparkCardExpanded", { trailparkId: 12 });
+  fireEvent.click(card);
+  expect(ReactGA.event).toHaveBeenLastCalledWith("TrailparkCardCollapsed", { trailparkId: 12 });
+});
+
 test("account number is copied", async () => {
-  const writeText = jest.fn().mockResolvedValue(undefined);
+  const writeText = vi.fn().mockResolvedValue(undefined);
   Object.assign(navigator, { clipboard: { writeText } });
   await renderPage("/oblast/korenov/");
 

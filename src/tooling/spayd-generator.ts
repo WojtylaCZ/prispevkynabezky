@@ -27,7 +27,6 @@ export const getIban = (accountNumber?: string | null, bankCode?: string | null)
 
   if (strpos(accountNumber, "-") !== false) {
     const accountParts = accountNumber.split("-");
-    // eslint-disable-next-line prefer-destructuring
     accountPrefix = accountParts[0];
     accountNumber = `${accountParts[1]}`;
   }
@@ -49,7 +48,7 @@ export const getIban = (accountNumber?: string | null, bankCode?: string | null)
   return iban;
 };
 
-export const getSpaydString = (qrRules: any) => {
+export const getSpaydString = (qrRules: Record<string, string | number | null>) => {
   const symbols = {
     amount: "AM",
     constantSymbol: "X-KS",
@@ -60,10 +59,10 @@ export const getSpaydString = (qrRules: any) => {
     specificSymbol: "X-SS",
     variableSymbol: "X-VS",
     url: "X-URL",
-  } as any;
+  } as Record<string, string>;
 
-  const keyValues = Object.keys(qrRules).map((key: any) => {
-    let value = qrRules[key];
+  const keyValues = Object.keys(qrRules).map((key) => {
+    const value = qrRules[key];
     // if (key === "date") value = Date.format(new Date(value), "yyyyMMdd");
     const symbol = symbols[key];
     if (!value) return "";

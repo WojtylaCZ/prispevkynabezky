@@ -2,11 +2,12 @@ import fs from "fs";
 import path from "path";
 
 require.extensions[".png"] = function () {};
-// eslint-disable-next-line
 import { data } from "../assets/data/data-new";
 
+/* eslint-disable @typescript-eslint/no-require-imports */
 const { run } = require("react-snap");
 const { homepage, reactSnap } = require("../../package.json");
+/* eslint-enable */
 
 const buildDir = path.join(process.cwd(), "build");
 

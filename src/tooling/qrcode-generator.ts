@@ -2,7 +2,6 @@ import QRCode from "qrcode";
 import { getTrailparkSpayd, qrCodeOptions } from "./spayd-generator";
 
 require.extensions[".png"] = function () {};
-// eslint-disable-next-line
 import { data } from "../assets/data/data-new";
 
 data

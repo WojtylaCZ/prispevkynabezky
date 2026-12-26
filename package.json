@@ -4,25 +4,23 @@
   "private": true,
   "homepage": "https://prispevkynabezky.cz",
   "dependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "bootstrap": "^5.3.2",
     "gh-pages": "^6.1.1",
     "i18next": "^23.7.20",
     "i18next-browser-languagedetector": "^7.2.0",
     "i18next-http-backend": "^2.4.2",
-    "react": "^18.2.0",
+    "react": "^19.3.1",
     "react-bootstrap": "^2.10.0",
-    "react-dom": "^18.2.0",
+    "react-dom": "^19.3.1",
     "react-ga4": "^2.1.0",
     "react-i18next": "^14.0.1",
-    "react-router-dom": "6.21.3",
-    "react-scripts": "5.0.1"
+    "react-router-dom": "6.21.3"
   },
   "scripts": {
-    "start": "env BROWSER='brave' react-scripts start",
-    "build": "env IMAGE_INLINE_SIZE_LIMIT=0 react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
+    "start": "env BROWSER='brave' vite --open",
+    "build": "tsc && vite build",
+    "test": "vitest",
+    "lint": "tsc && eslint src",
     "predeploy": "yarn build",
     "deploy": "gh-pages -d build",
     "postbuild": "ts-node src/tooling/prerender.ts",
@@ -31,41 +29,30 @@
   "reactSnap": {
     "skipThirdPartyRequests": true
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.3.0",
-    "@testing-library/react": "^14.1.2",
+    "@eslint/js": "^9.39.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.5.2",
-    "@types/jest": "^29.5.11",
-    "@types/node": "^20.11.8",
+    "@types/node": "^22.0.0",
     "@types/qrcode": "^1.5.5",
-    "@types/react": "^18.2.48",
-    "@types/react-dom": "^18.2.18",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "jimp": "^0.22.10",
+    "jsdom": "^26.1.0",
     "qrcode": "^1.5.3",
     "qrcode-reader": "^1.0.4",
     "qrcode.react": "^3.1.0",
     "react-snap": "^1.23.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.3.3",
-    "web-vitals": "^3.5.2"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }
