@@ -1,21 +1,17 @@
-name: Deploy
+name: Test and deploy
 
 on:
+  # Tests run for every branch, only master is deployed.
   push:
-    branches: [master]
+    branches: ["**"]
   # "Run workflow" button, e.g. to deploy again without a new commit.
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# A deployment in progress is never cancelled, a newer one waits for it.
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,16 +23,23 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn lint
       - run: yarn test --run
+      # The build checks all pre-rendered pages.
       - run: yarn build
       - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/master'
         with:
           path: build
 
-  # Runs only when everything above passes, otherwise the current website stays.
+  # Runs only when the tests pass, otherwise the current website stays.
   deploy:
-    needs: build
+    needs: test
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # A deployment in progress is never cancelled, a newer one waits for it.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write

@@ -6,7 +6,7 @@ Simple FE app.
 
 Pages are pre-rendered into static HTML for SEO. Node 24 is required (`nvm use`).
 
-Push to `master` runs `.github/workflows/deploy.yml`: checks, tests, build and deployment. When anything fails, the current website stays. To deploy again without a new commit, use Actions → Deploy → Run workflow on GitHub.
+Every push runs `.github/workflows/deploy.yml`: checks, tests and build. Push to `master` also deploys the website; when anything fails, the current one stays. To deploy again without a new commit, use Actions → Test and deploy → Run workflow on GitHub.
 
 ## Regenerate QR codes.
 
