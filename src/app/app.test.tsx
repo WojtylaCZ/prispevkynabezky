@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import ReactGA from "react-ga4";
 import { I18nextProvider } from "react-i18next";
@@ -32,11 +32,15 @@ test("homepage links to all localities", async () => {
   expect(hrefs).toEqual(expect.arrayContaining(trailparks.map(({ slug }) => `/oblast/${slug}/`)));
 });
 
-test("region in the URL hides the other regions", async () => {
+test("region in the URL is marked and the others stay", async () => {
   await renderPage("/#krkonose");
 
-  expect(screen.getByRole("heading", { name: "Krkonoše" })).toBeInTheDocument();
-  expect(screen.queryByRole("heading", { name: "Jizerské hory" })).not.toBeInTheDocument();
+  expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(
+    expect.arrayContaining(regions.map(({ name }) => name))
+  );
+  screen
+    .getAllByRole("link", { name: "Krkonoše" })
+    .forEach((link) => expect(link).toHaveAttribute("aria-current", "true"));
 });
 
 test("card opens and closes", async () => {
@@ -76,19 +80,33 @@ test("the first card is open and only accounts say Donate", async () => {
   );
 });
 
-test("region changes with the URL and can be cancelled", async () => {
-  const { router } = await renderPage("/#krkonose");
-  const showAll = screen.getByRole("link", { name: "Zobrazit všechny lokality" });
-  expect(showAll).toHaveAttribute("href", "/#oblasti");
+test.each(["/", "/en/oblast/korenov/"])("regions on %s are links inside the page", async (url) => {
+  await renderPage(url);
+  const links = regions.flatMap(({ name }) => screen.getAllByRole("link", { name }));
 
-  // The router needs Request for navigation, jsdom does not have it.
-  Object.assign(globalThis, { Request: globalThis.Request ?? class {} });
-  await act(() => router.navigate("/#sumava"));
-  expect(screen.getByRole("heading", { name: "Šumava" })).toBeInTheDocument();
-  expect(screen.queryByRole("heading", { name: "Krkonoše" })).not.toBeInTheDocument();
+  expect(links).toHaveLength(regions.length * 2);
+  links.forEach((link) => {
+    const id = link.getAttribute("href")!.replace(/^#/, "");
+    expect(document.getElementById(id)).toHaveTextContent(link.textContent!);
+  });
+});
 
-  await act(() => router.navigate("/#oblasti"));
-  expect(screen.getByRole("heading", { name: "Krkonoše" })).toBeInTheDocument();
+test("address of a locality opens the list at its card", async () => {
+  await renderPage("/oblast/spindleruvmlyn/");
+
+  const [card, ...otherCards] = screen.getAllByRole("link", { expanded: true });
+  expect(otherCards).toHaveLength(0);
+  expect(within(screen.getByRole("heading", { level: 1 })).getByRole("link")).toBe(card);
+  expect(document.querySelectorAll(".card")).toHaveLength(trailparks.length);
+  expect(vi.mocked(Element.prototype.scrollIntoView).mock.contexts).toEqual([
+    card.closest(".card"),
+  ]);
+});
+
+test("homepage does not scroll by itself", async () => {
+  await renderPage("/");
+
+  expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
 });
 
 test.each(["/oblast/neexistuje/", "/en/oblast/neexistuje/", "/xx/"])(
@@ -127,14 +145,6 @@ test("mobile menu opens and closes", async () => {
   expect(screen.getAllByRole("navigation", { name: "Hlavní menu" })).toHaveLength(1);
 });
 
-test("other regions unfold on the locality page", async () => {
-  await renderPage("/oblast/spindleruvmlyn/");
-  expect(screen.getAllByRole("navigation", { name: "Pohoří" })).toHaveLength(1);
-
-  fireEvent.click(screen.getByRole("button", { name: /^Krkonoše/ }));
-
-  expect(screen.getAllByRole("navigation", { name: "Pohoří" })).toHaveLength(2);
-});
 
 test("link to the locality is copied and measured", async () => {
   const writeText = vi.fn().mockResolvedValue(undefined);
@@ -174,10 +184,11 @@ test.each(trailparks.map((trailpark) => [trailpark.slug, trailpark] as const))(
   async (slug, { name, bankAccountNumber }) => {
     await renderPage(`/oblast/${slug}/`);
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(name);
+    const heading = screen.getByRole("heading", { level: 1 });
+    const card = within(heading.closest<HTMLElement>(".card")!);
+    expect(heading).toHaveTextContent(name);
     expect(document.title).toContain(name);
-    // The locality itself goes first, the closed cards of the others follow.
-    expect(screen.getAllByText(bankAccountNumber ?? cs.trailpark.accountUnknown)[0]).toBeVisible();
+    expect(card.getByText(bankAccountNumber ?? cs.trailpark.accountUnknown)).toBeVisible();
   }
 );
 

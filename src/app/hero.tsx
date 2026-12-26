@@ -4,19 +4,19 @@ import { HeaderPhoto } from "./header-photo";
 import { Skier } from "./page-header";
 import { RegionPills, Signpost } from "./region-nav";
 
-/** On locality pages only on wide screens and without h1, which belongs to the locality. */
 export const Hero = ({
   currentRegionId,
-  isHomepage = false,
+  isHomepage,
 }: {
   currentRegionId?: string;
-  isHomepage?: boolean;
+  isHomepage: boolean;
 }) => {
   const { t } = useTranslation();
+  // On the address of a locality h1 belongs to its card.
   const Title = isHomepage ? "h1" : "p";
 
   return (
-    <div className={`hero gutter${isHomepage ? "" : " wideOnly"}`}>
+    <div className="hero gutter">
       <HeaderPhoto />
       <div className="heroContent">
         <div className="heroText">
@@ -29,12 +29,10 @@ export const Hero = ({
               components={{ a: <ExternalLink href="https://www.kamzasnehem.cz" /> }}
             />
           </p>
-          {isHomepage && (
-            <div className="narrowOnly">
-              <p className="heroPillsTitle">{t("regions.choose")}</p>
-              <RegionPills currentId={currentRegionId} />
-            </div>
-          )}
+          <div className="narrowOnly">
+            <p className="heroPillsTitle">{t("regions.choose")}</p>
+            <RegionPills currentId={currentRegionId} />
+          </div>
         </div>
         <Signpost currentId={currentRegionId} />
       </div>

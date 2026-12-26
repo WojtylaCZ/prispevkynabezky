@@ -37,6 +37,13 @@ body {
   background: #ffffff;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* Added after the page loads, so that opening a link goes to its target at once. */
+  html.isLoaded {
+    scroll-behavior: smooth;
+  }
+}
+
 h1,
 h2,
 h3,
@@ -287,8 +294,7 @@ button:focus-visible {
 /* Photo headers */
 
 .hero,
-.pageHeader,
-.regionSelect {
+.pageHeader {
   position: relative;
 }
 
@@ -304,10 +310,6 @@ button:focus-visible {
 
 .pageHeader .headerPhoto {
   object-position: 40% 35%;
-}
-
-.regionSelect .headerPhoto {
-  object-position: 40% 60%;
 }
 
 .headerPhotoGray {
@@ -462,42 +464,6 @@ button:focus-visible {
   background: var(--navy);
 }
 
-.regionSelectContent {
-  position: relative;
-  padding: 12px 0;
-}
-
-.regionSelectButton {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  min-height: 46px;
-  padding: 0 16px;
-  font-weight: 700;
-  color: var(--navy);
-  background: #ffffff;
-  border: 1.5px solid var(--navy);
-  border-radius: 23px;
-}
-
-.regionSelect .pills {
-  padding-top: 12px;
-}
-
-.chevron {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  color: var(--orange);
-}
-
-[aria-expanded="true"] > .chevron {
-  transform: rotate(180deg);
-}
-
 /* Content */
 
 .content {
@@ -515,16 +481,13 @@ button:focus-visible {
 
 /* The sticky header bar must not cover the target of an anchor. */
 .contentHome,
-.region {
+.region,
+.card {
   scroll-margin-top: 66px;
 }
 
 .region {
   padding-top: 40px;
-}
-
-.showAll {
-  margin-top: 32px;
 }
 
 .cards {
@@ -557,6 +520,8 @@ button:focus-visible {
 }
 
 .cardName {
+  font-family: inherit;
+  font-weight: 700;
   font-size: 21px;
   line-height: 1.22;
 }
@@ -740,22 +705,6 @@ button:focus-visible {
   font-size: 15px;
   overflow-wrap: anywhere;
   user-select: all;
-}
-
-/* Locality page */
-
-.trailparkTitle {
-  margin-bottom: 18px;
-  font-size: clamp(36px, 4.4vw, 54px);
-  line-height: 1.15;
-}
-
-.others {
-  margin-top: 52px;
-}
-
-.arrowLinkRow + .banner {
-  margin-top: 52px;
 }
 
 /* Shirts */

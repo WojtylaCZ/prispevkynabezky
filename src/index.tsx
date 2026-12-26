@@ -8,6 +8,11 @@ import { AppRoutes } from "./app/routes";
 
 initAnalytics();
 
+window.addEventListener("load", () => {
+  // After the other load handlers, which may still scroll.
+  setTimeout(() => document.documentElement.classList.add("isLoaded"));
+});
+
 const app = (
   <StrictMode>
     <BrowserRouter>

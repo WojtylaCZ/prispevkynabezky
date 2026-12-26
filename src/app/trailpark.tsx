@@ -1,4 +1,4 @@
-import { MouseEvent, ReactNode, useState } from "react";
+import { MouseEvent, ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnalyticsEvents, sendAnalyticsEvent } from "./analytics";
 import { CopyButton } from "./copy-button";
@@ -121,13 +121,37 @@ export const TrailparkDetail = ({ trailpark }: { trailpark: Trailpark }) => {
 export const TrailparkCard = ({
   trailpark,
   isInitiallyExpanded = false,
+  isLinked = false,
 }: {
   trailpark: Trailpark;
   isInitiallyExpanded?: boolean;
+  /** The page was opened at the address of this locality. */
+  isLinked?: boolean;
 }) => {
   const { t } = useTranslation();
   const locale = useLocale();
   const [isExpanded, setIsExpanded] = useState(isInitiallyExpanded);
+  const cardRef = useRef<HTMLElement>(null);
+  const Name = isLinked ? "h1" : "h3";
+
+  useEffect(() => {
+    // Not when the browser has already scrolled, e.g. after a reload or to a region in the hash.
+    if (!isLinked || window.location.hash || window.scrollY !== 0) {
+      return;
+    }
+    const scrollToCard = () => cardRef.current?.scrollIntoView();
+    scrollToCard();
+
+    // Fonts loaded in the meantime may have moved the card.
+    const { scrollY } = window;
+    const handleLoad = () => {
+      if (window.scrollY === scrollY) {
+        scrollToCard();
+      }
+    };
+    window.addEventListener("load", handleLoad, { once: true });
+    return () => window.removeEventListener("load", handleLoad);
+  }, [isLinked]);
 
   // Real link for search engines and opening in a new tab, a plain click only toggles the card.
   const handleClick = (event: MouseEvent) => {
@@ -145,11 +169,11 @@ export const TrailparkCard = ({
   const detailId = `detail-${trailpark.slug}`;
 
   return (
-    <article className="card">
+    <article className="card" ref={cardRef}>
       {/* The link covers the whole header, see .cardLink::after. */}
       <div className="cardHeader">
         <div>
-          <h3 className="cardName">
+          <Name className="cardName">
             <a
               className="cardLink"
               href={getPagePath(locale, `oblast/${trailpark.slug}`)}
@@ -159,7 +183,7 @@ export const TrailparkCard = ({
             >
               {trailpark.name}
             </a>
-          </h3>
+          </Name>
           {!isExpanded && <p className="cardOperator">{trailpark.operator}</p>}
         </div>
 

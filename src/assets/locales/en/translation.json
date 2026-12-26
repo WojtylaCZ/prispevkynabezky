@@ -15,7 +15,6 @@
   },
   "titles": {
     "mainH1": "An easy way to support the ski trails you love",
-    "others": "{{region}}: more trails",
     "mapycz": "Also on Mapy.com",
     "donate": "How to donate",
     "support": "Support this site",
@@ -28,10 +27,7 @@
   "regions": {
     "label": "Mountain ranges",
     "all": "All",
-    "choose": "Where do you ski?",
-    "chooseOther": "choose another mountain range",
-    "showAll": "Show all trails",
-    "allTrailparks": "All trails"
+    "choose": "Where do you ski?"
   },
   "text": {
     "intro": "Your money goes straight to the people who groom them.",

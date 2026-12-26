@@ -19,7 +19,7 @@ yarn qr:generate  # Regenerate QR code PNGs from data-new.ts
 
 This is a React 19 + TypeScript site built with Vite (`vite.config.mts`) for [PrispevkyNaBezky.cz](https://prispevkynabezky.cz) — a Czech directory of cross-country ski trail operators with bank account/QR payment info so visitors can donate to trail maintenance.
 
-**Routing:** `/:locale?` renders `<Main>` (all regions; the URL hash, e.g. `/#krkonose`, shows only one of them), `/:locale?/oblast/:trailparkSlug` renders `<TrailparkPage>`. Locale is detected from the URL path (`cs` or `en`). Invalid locales/slugs redirect to `/`.
+**Routing:** `/:locale?` and `/:locale?/oblast/:trailparkSlug` both render `<Main>`, the list of all localities. The address of a locality has its own title and description, and opens the list at its card. Regions are plain anchors (`/#krkonose`). Locale is detected from the URL path (`cs` or `en`). Invalid locales/slugs redirect to `/`.
 
 **Data flow:**
 - `src/assets/data/data-new.ts` is the data source — an array of `District` objects, each containing `Trailpark[]`

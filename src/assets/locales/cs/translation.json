@@ -15,7 +15,6 @@
   },
   "titles": {
     "mainH1": "Přispějte na stopu, po které jezdíte, jednoduše",
-    "others": "{{region}}: další lokality",
     "mapycz": "Příspěvky i na Mapy.cz",
     "donate": "Jak přispět",
     "support": "Podpořte tento web",
@@ -28,10 +27,7 @@
   "regions": {
     "label": "Pohoří",
     "all": "Všechny",
-    "choose": "Vyberte hory, kde jezdíte:",
-    "chooseOther": "vybrat jiné hory",
-    "showAll": "Zobrazit všechny lokality",
-    "allTrailparks": "Všechny lokality"
+    "choose": "Vyberte hory, kde jezdíte:"
   },
   "text": {
     "intro": "Peníze jdou rovnou těm, kdo stopy upravují.",

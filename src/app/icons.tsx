@@ -50,9 +50,3 @@ export const MenuIcon = () => (
     <path d="M4 7h16M4 12h16M4 17h16" />
   </svg>
 );
-
-export const ChevronIcon = () => (
-  <svg className="chevron" viewBox="0 0 24 24" strokeWidth="3.5" {...strokeProps}>
-    <path d="M5 9l7 7 7-7" />
-  </svg>
-);

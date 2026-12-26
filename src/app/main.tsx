@@ -1,82 +1,100 @@
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useLocation } from "react-router";
+import { useLocation, useParams } from "react-router";
 import Mapycz from "../assets/img/example-mapycz.webp";
 import { ExternalLink } from "./external-link";
 import { FooterBar } from "./footer-bar";
 import { HeaderBar } from "./header-bar";
 import { Hero } from "./hero";
-import { getPagePath, PageMeta } from "./page-meta";
+import { PageMeta } from "./page-meta";
 import { regions } from "./regions";
 import { ShirtBanner } from "./shirt-banner";
-import { TrailparkCard } from "./trailpark";
+import { Trailpark, TrailparkCard } from "./trailpark";
 import { useLocale } from "./use-locale";
 import { useValidPage } from "./use-valid-page";
 
 /** Region from the URL hash. Known only after the first render, which must match the static HTML. */
-const useSelectedRegionId = () => {
+const useHashRegionId = () => {
   const { hash } = useLocation();
-  const [selectedId, setSelectedId] = useState<string>();
+  const [regionId, setRegionId] = useState<string>();
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- must not happen in the first render
-    setSelectedId(regions.find(({ id }) => `#${id}` === hash)?.id);
+    setRegionId(regions.find(({ id }) => `#${id}` === hash)?.id);
   }, [hash]);
 
-  // Hiding the other regions moves the selected one, so the browser's own scroll is not enough.
-  useEffect(() => {
-    if (selectedId) {
-      document.getElementById(selectedId)?.scrollIntoView();
-    }
-  }, [selectedId]);
-
-  return selectedId;
+  return regionId;
 };
 
+const TrailparkMeta = ({ trailpark }: { trailpark: Trailpark }) => {
+  const { t } = useTranslation();
+
+  return (
+    <PageMeta
+      path={`oblast/${trailpark.slug}`}
+      title={t("meta.trailparkTitle", { name: trailpark.name })}
+      description={t(
+        trailpark.bankAccountNumber ? "meta.trailparkDescription" : "meta.trailparkNoAccount",
+        {
+          name: trailpark.name,
+          operator: trailpark.operator,
+          account: trailpark.bankAccountNumber,
+        }
+      )}
+    />
+  );
+};
+
+/** List of all localities. The address of a locality opens the same list at its card. */
 export const Main = () => {
   const { t } = useTranslation();
   const locale = useLocale();
-  const selectedId = useSelectedRegionId();
+  const { trailparkSlug } = useParams();
+  const hashRegionId = useHashRegionId();
   const mapyUrl = locale === "en" ? "https://mapy.com/en" : "https://mapy.cz/s/bukabaruru";
 
-  useValidPage();
+  const linkedRegion = regions.find(({ trailparks }) =>
+    trailparks.some(({ slug }) => slug === trailparkSlug)
+  );
+  const linkedTrailpark = linkedRegion?.trailparks.find(({ slug }) => slug === trailparkSlug);
 
-  const bannerRegionId = selectedId || regions[0].id;
+  useValidPage(!trailparkSlug || !!linkedTrailpark);
+
+  if (trailparkSlug && !linkedTrailpark) {
+    return null;
+  }
+
+  const openSlug = trailparkSlug ?? regions[0].trailparks[0].slug;
+  const bannerRegion = linkedRegion ?? regions[0];
 
   return (
     <>
-      <PageMeta path="" title={t("meta.title")} />
+      {linkedTrailpark ? (
+        <TrailparkMeta trailpark={linkedTrailpark} />
+      ) : (
+        <PageMeta path="" title={t("meta.title")} />
+      )}
       <HeaderBar />
       <main>
-        <Hero currentRegionId={selectedId} isHomepage />
+        <Hero currentRegionId={hashRegionId ?? linkedRegion?.id} isHomepage={!linkedTrailpark} />
 
         <div id="oblasti" className="content contentHome gutter">
-          {regions.map((region, index) => (
-            <section
-              key={region.id}
-              id={region.id}
-              className="region"
-              hidden={!!selectedId && selectedId !== region.id}
-            >
+          {regions.map((region) => (
+            <section key={region.id} id={region.id} className="region">
               <h2>{region.name}</h2>
               <div className="cards">
-                {region.trailparks.map((trailpark, trailparkIndex) => (
+                {region.trailparks.map((trailpark) => (
                   <TrailparkCard
                     key={trailpark.slug}
                     trailpark={trailpark}
-                    isInitiallyExpanded={index === 0 && trailparkIndex === 0}
+                    isInitiallyExpanded={trailpark.slug === openSlug}
+                    isLinked={trailpark === linkedTrailpark}
                   />
                 ))}
               </div>
-              {region.id === bannerRegionId && <ShirtBanner />}
+              {region === bannerRegion && <ShirtBanner />}
             </section>
           ))}
-
-          {selectedId && (
-            <a className="button showAll" href={`${getPagePath(locale, "")}#oblasti`}>
-              {t("regions.showAll")}
-            </a>
-          )}
 
           <section className="mapy">
             <div>
