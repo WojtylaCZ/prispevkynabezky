@@ -7,7 +7,6 @@
     "node": ">=24"
   },
   "dependencies": {
-    "gh-pages": "^6.1.1",
     "i18next": "^27.2.17",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -20,8 +19,6 @@
     "build": "tsc && vite build",
     "test": "vitest",
     "lint": "tsc && eslint src",
-    "predeploy": "yarn build",
-    "deploy": "gh-pages -d build",
     "postbuild": "node src/tooling/prerender.mts",
     "qr:generate": "ts-node src/tooling/qrcode-generator.ts"
   },

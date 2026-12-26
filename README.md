@@ -6,7 +6,7 @@ Simple FE app.
 
 Pages are pre-rendered into static HTML for SEO. Node 24 is required (`nvm use`).
 
-`yarn deploy`
+Push to `master` runs `.github/workflows/deploy.yml`: checks, tests, build and deployment. When anything fails, the current website stays. To deploy again without a new commit, use Actions → Deploy → Run workflow on GitHub.
 
 ## Regenerate QR codes.
 

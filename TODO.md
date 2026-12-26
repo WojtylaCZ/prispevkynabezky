@@ -5,4 +5,4 @@
 
 ## Aktualizace technologií (fáze 2)
 
-- [ ] GitHub Action: po pushi do `master` spustit testy a build a web automaticky nasadit
+- [x] GitHub Action: po pushi do `master` spustit testy a build a web automaticky nasadit
